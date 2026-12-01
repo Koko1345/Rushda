@@ -1,0 +1,1 @@
+ALTER TABLE "lessons" ADD COLUMN "goal" text DEFAULT '' NOT NULL;

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rushda – Logo-Paket</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eceae4;
+        color: #1d1d1b;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 36px 16px 80px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 34px 0 10px;
+      }
+      p {
+        margin: 0 0 14px;
+        color: #555;
+        max-width: 72ch;
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      figure {
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #dcd8cf;
+      }
+      .art {
+        height: 190px;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+      }
+      .art img {
+        max-width: 100%;
+        max-height: 154px;
+        width: auto;
+        height: auto;
+      }
+      figcaption {
+        padding: 8px 12px;
+        font-size: 12px;
+        color: #555;
+        border-top: 1px solid #e6e2d9;
+        word-break: break-all;
+      }
+      .navy {
+        background: #0f1829;
+      }
+      .white {
+        background: #fff;
+      }
+      .sand {
+        background: #faf6ee;
+      }
+      .grey {
+        background: #f2f2f2;
+      }
+      .icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: flex-end;
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #dcd8cf;
+      }
+      .icons div {
+        text-align: center;
+        font-size: 12px;
+        color: #555;
+      }
+      .icons img {
+        display: block;
+        margin: 0 auto 6px;
+      }
+      .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 10px 10px 0 0;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Rushda – Logo-Paket</h1>
+      <p>
+        Alle Dateien liegen in <code>docs/logo/</code>. Regeln zur Verwendung:
+        <code>LIESMICH.md</code>. Erzeugt aus der Vorlage
+        <code>quelle/rushda-logo-vorlage.jpg</code> mit den Skripten in
+        <code>scripts/</code>.
+      </p>
+
+      <h2>Hauptfassungen</h2>
+      <div class="grid">
+        <figure>
+          <div class="art navy">
+            <img src="svg/rushda-quer-nacht.svg" alt="" />
+          </div>
+          <figcaption>svg/rushda-quer-nacht.svg – quer, zweifarbig</figcaption>
+        </figure>
+        <figure>
+          <div class="art white">
+            <img src="svg/rushda-quer-navy.svg" alt="" />
+          </div>
+          <figcaption>svg/rushda-quer-navy.svg – quer auf Hell</figcaption>
+        </figure>
+        <figure>
+          <div class="art navy">
+            <img src="svg/rushda-gestapelt-nacht.svg" alt="" />
+          </div>
+          <figcaption>svg/rushda-gestapelt-nacht.svg – gestapelt</figcaption>
+        </figure>
+        <figure>
+          <div class="art navy">
+            <img src="svg/rushda-zeichen-nacht.svg" alt="" />
+          </div>
+          <figcaption>svg/rushda-zeichen-nacht.svg – nur Zeichen</figcaption>
+        </figure>
+        <figure>
+          <div class="art sand">
+            <img src="svg/rushda-quer-sand.svg" alt="" />
+          </div>
+          <figcaption>svg/rushda-quer-sand.svg – Schema „Sand“</figcaption>
+        </figure>
+        <figure>
+          <div class="art white">
+            <img src="svg/rushda-schriftzug-navy.svg" alt="" />
+          </div>
+          <figcaption>
+            svg/rushda-schriftzug-navy.svg – nur Schriftzug
+          </figcaption>
+        </figure>
+      </div>
+
+      <h2>Einfarbig (ohne Fläche, für jeden Hintergrund)</h2>
+      <div class="grid">
+        <figure>
+          <div class="art navy">
+            <img src="svg/rushda-quer-weiss.svg" alt="" />
+          </div>
+          <figcaption>…-weiss.svg</figcaption>
+        </figure>
+        <figure>
+          <div class="art white">
+            <img src="svg/rushda-quer-schwarz.svg" alt="" />
+          </div>
+          <figcaption>…-schwarz.svg</figcaption>
+        </figure>
+        <figure>
+          <div class="art navy">
+            <img src="svg/rushda-quer-tuerkis.svg" alt="" />
+          </div>
+          <figcaption>…-tuerkis.svg</figcaption>
+        </figure>
+        <figure>
+          <div class="art sand">
+            <img src="svg/rushda-quer-smaragd.svg" alt="" />
+          </div>
+          <figcaption>…-smaragd.svg</figcaption>
+        </figure>
+      </div>
+
+      <h2>Icons: Website und Browser</h2>
+      <div class="icons">
+        <div><img src="web/icon-512.png" width="128" alt="" />icon-512.png</div>
+        <div>
+          <img src="web/maskable-512.png" width="128" alt="" />maskable-512.png
+        </div>
+        <div>
+          <img
+            src="web/apple-touch-icon.png"
+            width="90"
+            alt=""
+          />apple-touch-icon.png
+        </div>
+        <div><img src="web/favicon-48.png" width="48" alt="" />48</div>
+        <div><img src="web/favicon-32.png" width="32" alt="" />32</div>
+        <div><img src="web/favicon-16.png" width="16" alt="" />16</div>
+        <div>
+          <span class="tab grey"
+            ><img
+              src="web/favicon-32.png"
+              width="16"
+              alt=""
+              style="margin: 0"
+            />Rushda – Lernen</span
+          ><br />Tab hell
+        </div>
+        <div>
+          <span class="tab navy" style="color: #fff"
+            ><img
+              src="web/favicon-32.png"
+              width="16"
+              alt=""
+              style="margin: 0"
+            />Rushda – Lernen</span
+          ><br />Tab dunkel
+        </div>
+      </div>
+
+      <h2>Icons: Handy-App (für später)</h2>
+      <div class="icons">
+        <div>
+          <img
+            src="app/ios-app-store-1024.png"
+            width="128"
+            alt=""
+            style="border-radius: 28px"
+          />iOS App Store 1024
+        </div>
+        <div>
+          <img
+            src="app/google-play-512.png"
+            width="128"
+            alt=""
+            style="border-radius: 50%"
+          />Google Play 512
+        </div>
+        <div>
+          <img
+            src="app/android-adaptiv-vordergrund-432.png"
+            width="128"
+            alt=""
+            style="background: #0f1829; border-radius: 50%"
+          />Android adaptiv
+        </div>
+        <div>
+          <img
+            src="app/android-adaptiv-monochrom-432.png"
+            width="128"
+            alt=""
+            style="background: #dde; border-radius: 50%"
+          />Android einfarbig
+        </div>
+        <div>
+          <img
+            src="app/alternativ-sand-1024.png"
+            width="128"
+            alt=""
+            style="border-radius: 28px"
+          />Alternative „Sand“
+        </div>
+      </div>
+
+      <h2>Link-Vorschau (WhatsApp, Telegram, soziale Netze)</h2>
+      <img
+        src="web/og-image.png"
+        alt=""
+        style="width: 100%; max-width: 600px; border-radius: 12px"
+      />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+# Lokale Dienste für die Entwicklung: PostgreSQL (Datenbank) und Garage (S3-Speicher).
+# Starten mit `docker compose up -d`. Werte kommen aus der Datei `.env` (siehe `.env.example`).
+name: dar-al-ilm
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      # Nur auf dem eigenen Rechner erreichbar, nicht im lokalen Netzwerk.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Ab Postgres 18 liegt das Datenverzeichnis unter /var/lib/postgresql/<version>/...
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  garage:
+    image: dxflrs/garage:v2.4.1
+    restart: unless-stopped
+    # --single-node: richtet einen Cluster aus genau einem Knoten ein.
+    # --default-bucket: legt Zugangsschlüssel und Bucket aus den GARAGE_DEFAULT_*-Variablen an.
+    command: ["/garage", "server", "--single-node", "--default-bucket"]
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
+      GARAGE_DEFAULT_ACCESS_KEY: ${S3_ACCESS_KEY_ID}
+      GARAGE_DEFAULT_SECRET_KEY: ${S3_SECRET_ACCESS_KEY}
+      GARAGE_DEFAULT_BUCKET: ${S3_BUCKET}
+    ports:
+      # S3-API
+      - "127.0.0.1:${S3_PORT:-3900}:3900"
+    volumes:
+      - ./docker/garage/garage.toml:/etc/garage.toml:ro
+      - garage-meta:/var/lib/garage/meta
+      - garage-data:/var/lib/garage/data
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  garage-meta:
+  garage-data:

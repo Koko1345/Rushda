@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rushda – Logo-Entwürfe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,600&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --page: #f3ede1; --text: #23211d; --muted: #5e594f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font-family: Geist, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-family: Literata, serif; font-weight: 600; font-size: 34px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 36px; max-width: 60ch; line-height: 1.5; }
+  .concept { background: #fff; border: 1px solid #e6dece; border-radius: 16px; padding: 24px; margin-bottom: 28px; }
+  .concept h2 { font-family: Literata, serif; font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .concept h2 span { color: #8a5a10; font-size: 15px; margin-inline-end: 8px; }
+  .concept p { color: var(--muted); margin: 0 0 18px; line-height: 1.5; max-width: 70ch; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .tile { border-radius: 12px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 22px; background: var(--bg); }
+  .tile .label { align-self: flex-start; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); opacity: .6; }
+  .lockup { display: flex; align-items: center; gap: 16px; }
+  .lockup svg { width: 76px; height: 76px; flex: none; }
+  .words { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+  .words .ar { font-family: Amiri, serif; font-size: 34px; color: var(--main); line-height: 1.5; }
+  .words .lat { font-family: Literata, serif; font-weight: 600; font-size: 15px; letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+  .sizes { display: flex; align-items: flex-end; gap: 16px; }
+  .sizes svg:nth-child(1) { width: 48px; height: 48px; }
+  .sizes svg:nth-child(2) { width: 32px; height: 32px; }
+  .sizes svg:nth-child(3) { width: 16px; height: 16px; }
+  /* Farbsätze: --main = Hauptfarbe, --gold = Akzent, --paper = Aussparungen (= Hintergrund) */
+  .sand  { --bg: #faf6ee; --main: #0f6e56; --gold: #b8862b; --paper: #faf6ee; --ink: #23211d; }
+  .dunkel{ --bg: #15130f; --main: #5dcaa5; --gold: #f0b85c; --paper: #15130f; --ink: #f2ede3; }
+  .nacht { --bg: #0f1829; --main: #6ec1d6; --gold: #e9c46a; --paper: #0f1829; --ink: #ffffff; }
+</style>
+</head>
+<body>
+
+<!-- Die fünf Zeichen als Symbole; jede Kachel benutzt sie mit eigenen Farben. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star8" viewBox="4 4 112 112">
+      <polygon points="60.00,4.00 76.40,20.40 99.60,20.40 99.60,43.60 116.00,60.00 99.60,76.40 99.60,99.60 76.40,99.60 60.00,116.00 43.60,99.60 20.40,99.60 20.40,76.40 4.00,60.00 20.40,43.60 20.40,20.40 43.60,20.40" />
+    </symbol>
+
+    <!-- 1 · Stern -->
+    <symbol id="logo1" viewBox="0 0 120 120">
+      <polygon fill="var(--main)" points="60.00,4.00 76.40,20.40 99.60,20.40 99.60,43.60 116.00,60.00 99.60,76.40 99.60,99.60 76.40,99.60 60.00,116.00 43.60,99.60 20.40,99.60 20.40,76.40 4.00,60.00 20.40,43.60 20.40,20.40 43.60,20.40" />
+      <polygon fill="none" stroke="var(--paper)" stroke-width="1.6" points="60.00,13.00 73.77,26.77 93.23,26.77 93.23,46.23 107.00,60.00 93.23,73.77 93.23,93.23 73.77,93.23 60.00,107.00 46.23,93.23 26.77,93.23 26.77,73.77 13.00,60.00 26.77,46.23 26.77,26.77 46.23,26.77" />
+      <circle cx="60" cy="60" r="31" fill="none" stroke="var(--gold)" stroke-width="1.6" />
+      <text x="60" y="76" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="56" fill="var(--paper)" lang="ar" direction="rtl">رُ</text>
+    </symbol>
+
+    <!-- 2 · Bogen (Mihrab / Tor) -->
+    <symbol id="logo2" viewBox="0 0 120 120">
+      <path fill="var(--main)" d="M22,116 L22,62 C22,38 40,20 60,6 C80,20 98,38 98,62 L98,116 Z" />
+      <path fill="none" stroke="var(--gold)" stroke-width="1.6" d="M30,108 L30,64 C30,44 44,30 60,18 C76,30 90,44 90,64 L90,108 Z" />
+      <use href="#star8" x="52" y="38" width="16" height="16" fill="var(--gold)" />
+      <text x="60" y="92" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="25" fill="var(--paper)" lang="ar" direction="rtl">رُشْدَا</text>
+    </symbol>
+
+    <!-- 3 · Laterne -->
+    <symbol id="logo3" viewBox="0 0 120 120">
+      <line x1="60" y1="0" x2="60" y2="12" stroke="var(--main)" stroke-width="2.4" />
+      <circle cx="60" cy="15" r="3" fill="none" stroke="var(--main)" stroke-width="2.2" />
+      <path fill="var(--main)" d="M46,32 C46,24 52,20 60,19 C68,20 74,24 74,32 Z" />
+      <rect x="40" y="32" width="40" height="6" rx="1.5" fill="var(--main)" />
+      <path fill="var(--main)" d="M42,40 H78 L88,68 L78,96 H42 L32,68 Z" />
+      <path fill="var(--paper)" d="M50,90 V64 C50,54 55,48 60,44 C65,48 70,54 70,64 V90 Z" />
+      <path fill="var(--gold)" d="M60,56 C67,65 68,74 60,83 C52,74 53,65 60,56 Z" />
+      <rect x="44" y="96" width="32" height="5" rx="1.5" fill="var(--main)" />
+      <path fill="var(--main)" d="M52,101 H68 L60,111 Z" />
+      <circle cx="60" cy="115" r="3" fill="var(--gold)" />
+    </symbol>
+
+    <!-- 4 · Siegel -->
+    <symbol id="logo4" viewBox="0 0 120 120">
+      <path id="sealpath" fill="none" d="M60,103 A43,43 0 1,1 60.01,103" />
+      <circle cx="60" cy="60" r="57" fill="var(--main)" />
+      <circle cx="60" cy="60" r="52.5" fill="none" stroke="var(--paper)" stroke-width="1" />
+      <circle cx="60" cy="60" r="38" fill="none" stroke="var(--paper)" stroke-width="1" />
+      <text font-family="Literata" font-weight="600" font-size="8" letter-spacing="1.6" fill="var(--paper)">
+        <textPath href="#sealpath" startOffset="0" textLength="262">RUSHDA ✦ ISLAMISCH LERNEN ✦ </textPath>
+      </text>
+      <use href="#star8" x="55" y="31" width="10" height="10" fill="var(--gold)" />
+      <text x="60" y="73" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="25" fill="var(--paper)" lang="ar" direction="rtl">رُشْدَا</text>
+    </symbol>
+
+    <!-- 5 · Buch und Morgensonne -->
+    <symbol id="logo5" viewBox="0 0 120 120">
+      <g stroke="var(--gold)" stroke-width="3.2" stroke-linecap="round">
+        <line x1="40.95" y1="45" x2="33.15" y2="40.5" />
+        <line x1="49" y1="36.95" x2="44.5" y2="29.15" />
+        <line x1="60" y1="34" x2="60" y2="25" />
+        <line x1="71" y1="36.95" x2="75.5" y2="29.15" />
+        <line x1="79.05" y1="45" x2="86.85" y2="40.5" />
+      </g>
+      <circle cx="60" cy="56" r="16" fill="var(--gold)" />
+      <path fill="var(--main)" d="M60,104 C46,94 28,92 10,96 V56 C28,52 46,54 60,64 Z" />
+      <path fill="var(--main)" d="M60,104 C74,94 92,92 110,96 V56 C92,52 74,54 60,64 Z" />
+      <g fill="none" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+        <path d="M18,70 C30,67 42,68 52,74" />
+        <path d="M18,80 C30,77 42,78 52,84" />
+        <path d="M102,70 C90,67 78,68 68,74" />
+        <path d="M102,80 C90,77 78,78 68,84" />
+      </g>
+      <line x1="60" y1="64" x2="60" y2="104" stroke="var(--paper)" stroke-width="2" />
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <h1>Logo-Entwürfe für Rushda</h1>
+  <p class="lead">Fünf Prototypen. Jeder Entwurf auf Sand (Standard), im Dunkelmodus und im Schema „Nacht“ – dazu klein, wie er als App-Symbol und Favicon (16 px) wirkt. Farben aus <code>globals.css</code>.</p>
+
+  <section class="concept">
+    <h2><span>1</span>Stern</h2>
+    <p>Achtzackiger Stern (Rubʿ al-Ḥizb) – das Ornament, das die Seite schon benutzt – mit dem ersten Buchstaben ر in der Mitte. Ruhig, klassisch, funktioniert auch winzig.</p>
+    <div class="tiles" data-logo="logo1"></div>
+  </section>
+
+  <section class="concept">
+    <h2><span>2</span>Bogen</h2>
+    <p>Ein Spitzbogen wie ein Tor oder Mihrab – „das Tor zum Wissen“ (Dār al-ʿIlm). Im Bogen der volle Name رُشْدَا, darüber ein kleiner goldener Stern.</p>
+    <div class="tiles" data-logo="logo2"></div>
+  </section>
+
+  <section class="concept">
+    <h2><span>3</span>Laterne</h2>
+    <p>Eine orientalische Laterne mit goldener Flamme: Rushd heißt „rechte Leitung“ – Wissen als Licht, das den Weg zeigt. Das freundlichste der fünf.</p>
+    <div class="tiles" data-logo="logo3"></div>
+  </section>
+
+  <section class="concept">
+    <h2><span>4</span>Siegel</h2>
+    <p>Rundes Siegel mit umlaufender Schrift, in der Mitte die Kalligrafie. Wirkt wie ein Stempel einer Lehranstalt – edel, aber in klein nur noch als Kreis lesbar.</p>
+    <div class="tiles" data-logo="logo4"></div>
+  </section>
+
+  <section class="concept">
+    <h2><span>5</span>Buch und Morgensonne</h2>
+    <p>Aus einem offenen Buch geht die Sonne auf: Lernen als Anfang von etwas Neuem. Modern und einfach, am wenigsten „ornamental“.</p>
+    <div class="tiles" data-logo="logo5"></div>
+  </section>
+</main>
+
+<script>
+  // Baut für jeden Entwurf die drei Farbkacheln (Logo + Schriftzug, kleine Größen).
+  const themes = [["sand", "Sand"], ["dunkel", "Dunkel"], ["nacht", "Nacht"]];
+  const use = (id) => `<svg viewBox="0 0 120 120"><use href="#${id}"/></svg>`;
+  for (const el of document.querySelectorAll(".tiles")) {
+    const id = el.dataset.logo;
+    el.innerHTML = themes.map(([cls, label]) => `
+      <div class="tile ${cls}">
+        <span class="label">${label}</span>
+        <div class="lockup">${use(id)}
+          <div class="words"><span class="ar" lang="ar" dir="rtl">رُشْدَا</span><span class="lat">Rushda</span></div>
+        </div>
+        <div class="sizes">${use(id)}${use(id)}${use(id)}</div>
+      </div>`).join("");
+  }
+</script>
+</body>
+</html>

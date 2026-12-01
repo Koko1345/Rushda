@@ -1,0 +1,2053 @@
+/* Klassennamen NUR in src/ suchen (relativ zu dieser Datei: "../" = src/).
+   Sonst durchsucht Tailwind alle nicht ignorierten Projektdateien – auch
+   Binärdateien (Test- und Build-Ordner) – und erzeugt daraus kaputtes CSS.
+   Doku: https://tailwindcss.com/docs/detecting-classes-in-source-files */
+@import "tailwindcss" source("../");
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN-TOKENS – die EINE Stelle für Farben, Schriften und Formen.
+   Stilrichtung "A · Warm und ruhig": Sand, Smaragd, etwas Gold (Schema "Sand",
+   Standard). Zum Ausprobieren gibt es weiter unten das Schema "Nacht".
+
+   Wer den Stil ändern will, ändert NUR die Werte unten (hell und dunkel) –
+   alle Seiten benutzen ausschließlich diese Namen (z. B. `bg-canvas`,
+   `text-ink-muted`, `bg-brand-fill`), nie feste Farben wie `bg-emerald-700`.
+
+   Dunkelmodus: automatisch nach Systemeinstellung, außer der Nutzer hat in
+   der Kopfzeile selbst gewählt (dann steht `data-theme` am <html>-Element).
+   Doku: https://tailwindcss.com/docs/theme
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Flächen */
+  --canvas: #faf6ee; /* Seitenhintergrund (Sand) */
+  --surface: #ffffff; /* Karten, Eingabefelder */
+  --surface-muted: #f3ede1; /* leicht abgesetzte Flächen */
+  --line: #e6dece; /* Rahmen, Trennlinien */
+  --line-strong: #cfc4ae;
+  /* Text */
+  --ink: #23211d;
+  --ink-muted: #5e594f;
+  --ink-subtle: #807a6d;
+  /* Hauptfarbe Smaragd: Text/Links (`brand`), Knöpfe (`brand-fill`) */
+  --brand: #0f6e56;
+  --brand-strong: #085041;
+  --brand-soft: #e1f5ee;
+  --brand-fill: #0f6e56;
+  --brand-fill-hover: #085041;
+  --on-brand-fill: #ffffff;
+  /* Akzent Gold – sparsam: Ornamente, "Weiterlernen", Hervorhebungen */
+  --accent: #8a5a10;
+  --accent-soft: #faeeda;
+  --accent-line: #e0a542;
+  /* Zustände */
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --warning: #8a5a10;
+  --warning-soft: #fbf0d9;
+  /* Lesefarben wie im Lese-Heft: Vokal a/i/u, Merkfarbe für markierte
+     Buchstaben. Kontrast ≥ 5 : 1 auf Karte, Kasten und aktiver Karte. */
+  --vowel-a: #b0154f;
+  --vowel-i: #3b6e12;
+  --vowel-u: #1d4f9c;
+  --mark: #9a4a00;
+  /* Schatten (warm getönt, sehr dezent) */
+  --shadow-color: 40 30 10;
+  /* Makhārij-Zeichnung (Querschnitt Kopf/Mund) – warm, aus dem Sand abgeleitet */
+  --anatomy-tissue: #f1dccd;
+  --anatomy-tissue-line: #d5b29d;
+  --anatomy-tongue: #e09a90;
+  --anatomy-tongue-line: #b8665c;
+  --anatomy-lip: #d98c80;
+  --anatomy-teeth: #fffdf7;
+  --anatomy-teeth-line: #c9bda6;
+  --anatomy-mouth: #5a2e2a;
+  /* Deckkraft des Sternmusters */
+  --pattern-opacity: 0.18;
+  /* Schrift der Überschriften (`font-display`) – je Farbschema änderbar */
+  --display-family: var(--font-literata), Georgia, "Times New Roman", serif;
+}
+
+/* Dunkel – Werte für den Nachtmodus. Zweimal: einmal für "System ist dunkel und
+   der Nutzer hat nichts gewählt", einmal für "Nutzer hat dunkel gewählt". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #15130f;
+    --surface: #1f1c17;
+    --surface-muted: #282520;
+    --line: #36312a;
+    --line-strong: #4d473d;
+    --ink: #f2ede3;
+    --ink-muted: #c2baab;
+    --ink-subtle: #948c7d;
+    --brand: #6fd3b0;
+    --brand-strong: #a8e8d1;
+    --brand-soft: #102e26;
+    --brand-fill: #5dcaa5;
+    --brand-fill-hover: #8fdcc0;
+    --on-brand-fill: #052a22;
+    --accent: #f0b85c;
+    --accent-soft: #33260f;
+    --accent-line: #c98a2a;
+    --danger: #f4978e;
+    --danger-soft: #3a1915;
+    --warning: #f0b85c;
+    --warning-soft: #33260f;
+    --vowel-a: #ff8fb3;
+    --vowel-i: #a8d97c;
+    --vowel-u: #93bbff;
+    --mark: #f0b85c;
+    --shadow-color: 0 0 0;
+    --anatomy-tissue: #3d2f29;
+    --anatomy-tissue-line: #6a5145;
+    --anatomy-tongue: #b56b63;
+    --anatomy-tongue-line: #e09a90;
+    --anatomy-lip: #a35f57;
+    --anatomy-teeth: #ece5d6;
+    --anatomy-teeth-line: #8f8571;
+    --anatomy-mouth: #0d0a08;
+    --pattern-opacity: 0.1;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #15130f;
+  --surface: #1f1c17;
+  --surface-muted: #282520;
+  --line: #36312a;
+  --line-strong: #4d473d;
+  --ink: #f2ede3;
+  --ink-muted: #c2baab;
+  --ink-subtle: #948c7d;
+  --brand: #6fd3b0;
+  --brand-strong: #a8e8d1;
+  --brand-soft: #102e26;
+  --brand-fill: #5dcaa5;
+  --brand-fill-hover: #8fdcc0;
+  --on-brand-fill: #052a22;
+  --accent: #f0b85c;
+  --accent-soft: #33260f;
+  --accent-line: #c98a2a;
+  --danger: #f4978e;
+  --danger-soft: #3a1915;
+  --warning: #f0b85c;
+  --warning-soft: #33260f;
+  --vowel-a: #ff8fb3;
+  --vowel-i: #a8d97c;
+  --vowel-u: #93bbff;
+  --mark: #f0b85c;
+  --shadow-color: 0 0 0;
+  --anatomy-tissue: #3d2f29;
+  --anatomy-tissue-line: #6a5145;
+  --anatomy-tongue: #b56b63;
+  --anatomy-tongue-line: #e09a90;
+  --anatomy-lip: #a35f57;
+  --anatomy-teeth: #ece5d6;
+  --anatomy-teeth-line: #8f8571;
+  --anatomy-mouth: #0d0a08;
+  --pattern-opacity: 0.1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FARBSCHEMA "NACHT" (zum Ausprobieren) – Nachtblau mit Petrol-Karten,
+   weißen Knöpfen, Türkis und sparsam Orange; fette serifenlose Überschriften
+   und eine blasse Kalligrafie im Hintergrund.
+   Gilt nur, wenn am <html>-Element `data-palette="nacht"` steht (Umschalter in
+   der Kopfzeile). Ohne das Attribut gilt oben das Schema "Sand" unverändert.
+   Ein Schema für hell UND dunkel (es ist von sich aus dunkel). Steht bewusst
+   NACH den Dunkel-Blöcken: gleiche Spezifität → der spätere Block gewinnt.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root[data-palette="nacht"] {
+  color-scheme: dark;
+  /* Werte angelehnt an das Vorbild (dessen Dunkel-Variablen) */
+  --canvas: #0f1829; /* Nachtblau */
+  --surface: #1f4451; /* Karten: Petrol */
+  --surface-muted: #19394a; /* Kästen in Karten, eine Stufe tiefer */
+  --line: #6ec1d626; /* feiner türkiser Rand */
+  --line-strong: #6b9fae; /* Ränder von Feldern: ≥ 3 : 1 */
+  --ink: #f5f5f5;
+  --ink-muted: #d1d5db;
+  --ink-subtle: #aab4c2;
+  --brand: #6ec1d6; /* Türkis: Links, Fortschritt */
+  --brand-strong: #a9deea;
+  --brand-soft: #183a4a;
+  --brand-fill: #ffffff; /* Knöpfe: weiß … */
+  --brand-fill-hover: #e6f4f9;
+  --on-brand-fill: #0f1829; /* … mit nachtblauer Schrift */
+  --accent: #f29d5c; /* Orange – sparsam */
+  --accent-soft: #3a2a1e;
+  --accent-line: #ed8c44;
+  --danger: #f4958d;
+  --danger-soft: #3a1620;
+  --warning: #e8c468;
+  --warning-soft: #332c1c;
+  --vowel-a: #ffadc8;
+  --vowel-i: #bfe79a;
+  --vowel-u: #bcd5ff;
+  --mark: #f7c08a;
+  --shadow-color: 0 0 0;
+  --pattern-opacity: 0.06;
+  /* Schriften: Inter für alles, Überschriften fett */
+  --display-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Bildfläche der Bereichskarten (Verlauf statt Foto) */
+  --media-from: #2b5d6d;
+  --media-to: #0f1829;
+  --header-bg: #080e18;
+}
+/* Schrift wie beim Vorbild – auch für Design 4 und 7 (beide Varianten), C und AH. */
+:root:is(
+  [data-palette="nacht"],
+  [data-palette^="vier"],
+  [data-palette^="sieben"],
+  [data-palette^="ah"],
+  [data-palette="perlgrau"]
+) {
+  --display-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+:root:is(
+    [data-palette="nacht"],
+    [data-palette^="vier"],
+    [data-palette^="sieben"],
+    [data-palette^="ah"],
+    [data-palette="perlgrau"]
+  )
+  body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+/* Eckenradius wie beim Vorbild: 12 px */
+:root[data-palette="nacht"] :is(.card, .card-link, .paper) {
+  border-radius: 12px;
+}
+
+/* Fette, eng gesetzte Überschriften (statt der feinen Buchschrift). Ohne
+   @layer → schlägt Tailwinds `font-medium` an denselben Elementen. */
+:root:is(
+    [data-palette="nacht"],
+    [data-palette^="vier"],
+    [data-palette^="sieben"],
+    [data-palette^="ah"],
+    [data-palette="perlgrau"]
+  )
+  :is(.page-title, .section-title, .font-display) {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+/* Kleine Labels („BEREICHE“, „QUIZ“): weiß mit 70 % statt gold. */
+:root[data-palette="nacht"] .eyebrow {
+  color: rgb(255 255 255 / 0.72);
+  letter-spacing: 0.16em;
+}
+/* Zweitknöpfe nur umrandet, durchsichtig. */
+:root[data-palette="nacht"] .btn-secondary {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.35);
+}
+:root[data-palette="nacht"] .btn-secondary:hover {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.6);
+}
+/* Karten: kein Schatten, feiner heller Rand. */
+:root[data-palette="nacht"] :is(.card, .card-link, .paper) {
+  box-shadow: none;
+}
+:root[data-palette="nacht"] .paper::before {
+  display: none;
+}
+/* Bildfläche auf Karten: Verlauf wie ein abgedunkeltes Foto. */
+:root[data-palette="nacht"] .card-media {
+  background:
+    radial-gradient(
+      120% 90% at 80% 0%,
+      rgb(255 255 255 / 0.12),
+      transparent 60%
+    ),
+    linear-gradient(160deg, var(--media-from), var(--media-to));
+  color: var(--ink);
+}
+/* Weg-Karten (Startseite) und Level-Karten (Bereich): wie abgedunkelte Bildkarten. */
+:root[data-palette="nacht"] :is(.path-card, .level-card) {
+  background:
+    radial-gradient(
+      120% 70% at 85% 0%,
+      rgb(255 255 255 / 0.1),
+      transparent 60%
+    ),
+    linear-gradient(170deg, var(--media-from), var(--media-to) 85%);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: none;
+}
+:root[data-palette="nacht"] :is(.path-card, .level-card):hover {
+  border-color: rgb(255 255 255 / 0.3);
+}
+/* Kopfzeile: noch dunkler als der Hintergrund. */
+:root[data-palette="nacht"] .site-header {
+  background: color-mix(in srgb, var(--header-bg) 92%, transparent);
+  border-color: rgb(255 255 255 / 0.08);
+}
+/* Begrüßung auf der Startseite: frei auf dem Hintergrund statt im Kasten. */
+:root[data-palette="nacht"] .hero {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* Hintergrund wie beim Vorbild: ein blasses, nahtloses Kalligrafie-Muster
+   aus „رُشْدَا“ (selbst gezeichnet mit der Breitfeder, erzeugt von
+   `pnpm calligraphy:pattern` → public/patterns/rushda.svg). Riesig skaliert, so
+   dass man Schwünge sieht statt einzelner Wörter; liegt hinter allem
+   (z-index -1) und läuft über die ganze Seitenhöhe. */
+.watermark {
+  display: none;
+}
+:root[data-palette="nacht"] body {
+  position: relative;
+}
+:root[data-palette="nacht"] .watermark {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/patterns/rushda.svg") 50% 0 / max(140vw, 1500px) auto repeat;
+  opacity: 0.045;
+  pointer-events: none;
+}
+/* Knöpfe wie beim Vorbild: 10 px Radius, halbfett. */
+:root[data-palette="nacht"] .btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+/* Abschnittsüberschriften: groß, fett, eng. */
+@media (min-width: 640px) {
+  :root[data-palette="nacht"] .section-title {
+    font-size: 1.875rem;
+    letter-spacing: -0.025em;
+  }
+}
+/* Aktiver Menüpunkt: türkis unterstrichen. */
+:root[data-palette="nacht"] .site-header [aria-current="page"] {
+  border-radius: 0;
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--brand);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGNS A–D (zum Ausprobieren, Knöpfe „A B C D“ unter „Test-Designs“).
+   Die vier Farbkonzepte aus „Rushda – 4 ausgewählte Farbkonzepte“: A Original
+   Dunkelgrün, B Petrol & Mint, C Perlgrau & Grün (hell), D Anthrazit &
+   Smaragd. Je eine Fassung: 1. Klick = an, 2. Klick = zurück zu Sand.
+   Kopf- und Fußzeile hell (Vorlage), Karten in der Kartenfarbe mit Rand in der
+   Akzentfarbe. Fehlende Tokens aus den Vorlagenfarben gemischt; ein Skript hat
+   die Kontraste geprüft (Text ≥ 4,5 : 1, Ränder ≥ 3 : 1) und Farben, wo nötig,
+   leicht verschoben.
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* A · Original Dunkelgrün */
+:root[data-palette="dunkelgruen"] {
+  color-scheme: dark;
+  --canvas: #07392f;
+  --surface: #123f35;
+  --surface-muted: #224c42;
+  --line: #2d574d;
+  --line-strong: #7d968c;
+  --ink: #f3f2e8;
+  --ink-muted: #d2d8ce;
+  --ink-subtle: #b6c2b8;
+  --brand: #c2beb0;
+  --brand-strong: #d1cec3;
+  --brand-soft: #214c41;
+  --brand-fill: #c2beb0;
+  --brand-fill-hover: #acaea1;
+  --on-brand-fill: #07392f;
+  --accent: #c2beb0;
+  --accent-soft: #295146;
+  --accent-line: #c2beb0;
+  --danger: #ffd4cc;
+  --danger-soft: #28392e;
+  --warning: #c2beb0;
+  --warning-soft: #295146;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #c2beb0;
+  --shadow-color: 0 0 0;
+  --card-line: #939d90;
+  --card-line-hover: #c2beb0;
+  --media-from: #1d483e;
+  --media-to: #07392f;
+  --media-glow: rgb(255 255 255 / 0.05);
+  --header-bg: #e5e3d5;
+  --watermark-ink: #f3f2e8;
+  --watermark-opacity: 0.055;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="dunkelgruen"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: light;
+  --canvas: #e5e3d5;
+  --surface: #e5e3d5;
+  --surface-muted: #d7d7c9;
+  --line: #c6c8bb;
+  --line-strong: #788478;
+  --ink: #243a30;
+  --ink-muted: #3f5247;
+  --ink-subtle: #506156;
+  --brand: #243a30;
+  --brand-strong: #243a30;
+  --brand-soft: #cacbbe;
+  --brand-fill: #07392f;
+  --brand-fill-hover: #063229;
+  --on-brand-fill: #e5e3d5;
+  --accent: #243a30;
+  --accent-soft: #c2c5b7;
+  --accent-line: #243a30;
+  --danger: #9b1c1c;
+  --danger-soft: #dec4b6;
+  --warning: #243a30;
+  --warning-soft: #c2c5b7;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #243a30;
+  --shadow-color: 0 0 0;
+  --card-line: #546459;
+  --card-line-hover: #243a30;
+  --media-from: #e5e3d5;
+  --media-to: #e5e3d5;
+  --media-glow: rgb(255 255 255 / 0.6);
+  --header-bg: #e5e3d5;
+}
+/* B · Petrol & Mint */
+:root[data-palette="petrol-mint"] {
+  color-scheme: dark;
+  --canvas: #063d41;
+  --surface: #124f4f;
+  --surface-muted: #225b5b;
+  --line: #2c5c5e;
+  --line-strong: #7d9e9d;
+  --ink: #f4fff9;
+  --ink-muted: #d3e4df;
+  --ink-subtle: #b6cdc9;
+  --brand: #a2dfca;
+  --brand-strong: #c5ebde;
+  --brand-soft: #1c5454;
+  --brand-fill: #a2dfca;
+  --brand-fill-hover: #8fccba;
+  --on-brand-fill: #063d41;
+  --accent: #a2dfca;
+  --accent-soft: #225a5a;
+  --accent-line: #a2dfca;
+  --danger: #ffd4cc;
+  --danger-soft: #273c3d;
+  --warning: #a2dfca;
+  --warning-soft: #225a5a;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #a2dfca;
+  --shadow-color: 0 0 0;
+  --card-line: #7bb6a8;
+  --card-line-hover: #a2dfca;
+  --media-from: #1d5858;
+  --media-to: #063d41;
+  --media-glow: rgb(255 255 255 / 0.05);
+  --header-bg: #e7f2ea;
+  --watermark-ink: #f4fff9;
+  --watermark-opacity: 0.055;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="petrol-mint"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: light;
+  --canvas: #e7f2ea;
+  --surface: #e7f2ea;
+  --surface-muted: #d8e5de;
+  --line: #c6d5ce;
+  --line-strong: #758e89;
+  --ink: #173c3a;
+  --ink-muted: #345553;
+  --ink-subtle: #4c6a67;
+  --brand: #173c3a;
+  --brand-strong: #173c3a;
+  --brand-soft: #cad9d1;
+  --brand-fill: #063d41;
+  --brand-fill-hover: #053639;
+  --on-brand-fill: #e7f2ea;
+  --accent: #173c3a;
+  --accent-soft: #c2d1ca;
+  --accent-line: #173c3a;
+  --danger: #9b1c1c;
+  --danger-soft: #e0d1c8;
+  --warning: #173c3a;
+  --warning-soft: #c2d1ca;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #173c3a;
+  --shadow-color: 0 0 0;
+  --card-line: #4b6a66;
+  --card-line-hover: #173c3a;
+  --media-from: #e7f2ea;
+  --media-to: #e7f2ea;
+  --media-glow: rgb(255 255 255 / 0.6);
+  --header-bg: #e7f2ea;
+}
+/* C · Perlgrau & Grün (seit 28.11.2026: das Petrol der Vorlage ersetzt
+   durch die Grüntöne von Design 4 – #023530 und Abstufungen) */
+:root[data-palette="perlgrau"] {
+  color-scheme: light;
+  --canvas: #ecefeb;
+  --surface: #fafcfa;
+  --surface-muted: #ebf0ee;
+  --line: #cbd5d2;
+  --line-strong: #58756e;
+  --ink: #023530;
+  --ink-muted: #234e48;
+  --ink-subtle: #365c56;
+  --brand: #234f4b;
+  --brand-strong: #1f4a45;
+  --brand-soft: #d3dddb;
+  --brand-fill: #023530;
+  --brand-fill-hover: #1f4a45;
+  --on-brand-fill: #ffffff;
+  --accent: #234f4b;
+  --accent-soft: #d3dddb;
+  --accent-line: #234f4b;
+  --danger: #9b1c1c;
+  --danger-soft: #e4cec8;
+  --warning: #234f4b;
+  --warning-soft: #d3dddb;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #234f4b;
+  --shadow-color: 0 0 0;
+  --card-line: #6e8c88;
+  --card-line-hover: #234f4b;
+  --media-from: #fafcfa;
+  --media-to: #ecefeb;
+  --media-glow: rgb(255 255 255 / 0.6);
+  --header-bg: #f5f5f2;
+  --watermark-ink: #023530;
+  --watermark-opacity: 0.06;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="perlgrau"] :is(.site-header, .site-footer) {
+  /* Seit 28.11.2026 grün gefüllt (#023530 aus Design 4), sonst wirkt das
+     dunkle Grün als Schrift auf Hell fast schwarz. Helle Knöpfe, kein Gold. */
+  color: var(--ink);
+  color-scheme: dark;
+  --canvas: #023530;
+  --surface: #023530;
+  --surface-muted: #0f3f3a;
+  --line: #305955;
+  --line-strong: #869e9c;
+  --ink: #ffffff;
+  --ink-muted: #ccd7d6;
+  --ink-subtle: #aebebd;
+  --brand: #ffffff;
+  --brand-strong: #ffffff;
+  --brand-soft: #0f3f3a;
+  --brand-fill: #f5f5f2;
+  --brand-fill-hover: #dfe6e3;
+  --on-brand-fill: #023530;
+  --accent: #ccd7d6;
+  --accent-soft: #1a443d;
+  --accent-line: #869e9c;
+  --danger: #ffe0da;
+  --danger-soft: #284f4a;
+  --warning: #ccd7d6;
+  --warning-soft: #1a443d;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #ffffff;
+  --shadow-color: 1 26 24;
+  --card-line: #869e9c;
+  --card-line-hover: #ffffff;
+  --media-from: #234f4b;
+  --media-to: #023530;
+  --media-glow: rgb(255 255 255 / 0.06);
+  --header-bg: #023530;
+}
+/* AH · Creme, Gold und Buchumschlag (Vorlage des Nutzers, 28.11.2026):
+   Hintergrund creme wie die Vorlage, Karten im hellen Gelb-Beige des
+   Buchumschlags mit dem Blau der Ornament-Bordüre als Rand, Gold für
+   Überschriften/Labels/Knöpfe (abgedunkelt bis ≥ 4,5 : 1), Rot des
+   Buchtitels für stark betonte Buchstaben. Schrift wie Design 4 (Inter, fett). */
+:root[data-palette^="ah"] {
+  color-scheme: light;
+  --canvas: #f8f4ea;
+  --surface: #fdfaf2;
+  --surface-muted: #f1ebdc;
+  --line: #e2d9c4;
+  --line-strong: #9a8a6a;
+  --ink: #1c2a24;
+  --ink-muted: #575b57;
+  --ink-subtle: #696a64;
+  --brand: #8a611d;
+  --brand-strong: #765318;
+  --brand-soft: #efe4cc;
+  --brand-fill: #8a611d;
+  --brand-fill-hover: #765318;
+  --on-brand-fill: #ffffff;
+  --accent: #8a611d;
+  --accent-soft: #efe4cc;
+  --accent-line: #2c4f8f;
+  --danger: #9b1c1c;
+  --danger-soft: #f0d6cc;
+  --warning: #8a611d;
+  --warning-soft: #efe4cc;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #a3262a;
+  --shadow-color: 120 100 60;
+  --card-line: #2c4f8f;
+  --card-line-hover: #1f3b70;
+  --media-from: #f9edcb;
+  --media-to: #f8f4ea;
+  --media-glow: rgb(255 255 255 / 0.6);
+  --header-bg: #f8f4ea;
+  --watermark-ink: #b5852f;
+  --watermark-opacity: 0.07;
+  --pattern-opacity: 0.1;
+}
+/* Überschriften in Gold, fett wie „Hadith“ in der Vorlage. */
+:root[data-palette^="ah"] :is(.page-title, .section-title) {
+  color: var(--brand);
+}
+/* D · Anthrazit & Smaragd */
+:root[data-palette="anthrazit"] {
+  color-scheme: dark;
+  --canvas: #151b1a;
+  --surface: #242d28;
+  --surface-muted: #333b36;
+  --line: #393e3d;
+  --line-strong: #848986;
+  --ink: #f4f7f2;
+  --ink-muted: #d5d8d4;
+  --ink-subtle: #babeba;
+  --brand: #88c9a5;
+  --brand-strong: #88c9a5;
+  --brand-soft: #25332d;
+  --brand-fill: #88c9a5;
+  --brand-fill-hover: #7ab494;
+  --on-brand-fill: #151b1a;
+  --accent: #88c9a5;
+  --accent-soft: #2a3a33;
+  --accent-line: #88c9a5;
+  --danger: #ffd4cc;
+  --danger-soft: #34201d;
+  --warning: #88c9a5;
+  --warning-soft: #2a3a33;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #88c9a5;
+  --shadow-color: 0 0 0;
+  --card-line: #6b9e82;
+  --card-line-hover: #88c9a5;
+  --media-from: #2e3732;
+  --media-to: #151b1a;
+  --media-glow: rgb(255 255 255 / 0.05);
+  --header-bg: #e8ece4;
+  --watermark-ink: #f4f7f2;
+  --watermark-opacity: 0.055;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="anthrazit"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: light;
+  --canvas: #e8ece4;
+  --surface: #e8ece4;
+  --surface-muted: #dadfd7;
+  --line: #c9cfc7;
+  --line-strong: #7c8881;
+  --ink: #253630;
+  --ink-muted: #404f49;
+  --ink-subtle: #58655f;
+  --brand: #253630;
+  --brand-strong: #253630;
+  --brand-soft: #cdd3cb;
+  --brand-fill: #151b1a;
+  --brand-fill-hover: #121817;
+  --on-brand-fill: #e8ece4;
+  --accent: #253630;
+  --accent-soft: #c5cbc4;
+  --accent-line: #253630;
+  --danger: #9b1c1c;
+  --danger-soft: #e1ccc3;
+  --warning: #253630;
+  --warning-soft: #c5cbc4;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #253630;
+  --shadow-color: 0 0 0;
+  --card-line: #56645d;
+  --card-line-hover: #253630;
+  --media-from: #e8ece4;
+  --media-to: #e8ece4;
+  --media-glow: rgb(255 255 255 / 0.6);
+  --header-bg: #e8ece4;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGNS 4–7 (zum Ausprobieren, Knöpfe „4 5 6 7“ unter „Test-Designs“).
+   4: Grün, Gold-Beige und Weiß (Vorlage Spendenkarte). 5: vier Türkistöne
+   (Farbtafel). 1. Klick = dunkler Hintergrund, 2. Klick ("…-hell") =
+   umgekehrt, 3. Klick = zurück zu Sand (6 und 7: zuerst hell). Kopf- und
+   Fußzeile tragen die Farben der anderen Variante, Karten sind nicht gefüllt
+   (Verlauf + Rand). Kontraste per Skript geprüft: Text ≥ 4,5 : 1, Ränder ≥ 3 : 1.
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* Grün, Gold und Weiß (Spendenkarte): dunkler Hintergrund */
+:root[data-palette="vier"] {
+  color-scheme: dark;
+  --canvas: #023530;
+  --surface: #023530;
+  --surface-muted: #0f3f3a;
+  --line: #305955;
+  --line-strong: #869e9c;
+  --ink: #ffffff;
+  --ink-muted: #ccd7d6;
+  --ink-subtle: #aebebd;
+  --brand: #c9b699;
+  --brand-strong: #c9b699;
+  --brand-soft: #0f3f3a;
+  --brand-fill: #af9469;
+  --brand-fill-hover: #9a8962;
+  --on-brand-fill: #023530;
+  --accent: #c9b699;
+  --accent-soft: #1a443d;
+  --accent-line: #af9469;
+  --danger: #ffe0da;
+  --danger-soft: #284f4a;
+  --warning: #c9b699;
+  --warning-soft: #1a443d;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #c9b699;
+  --shadow-color: 1 26 24;
+  --frame: #25514d;
+  --frame-strong: #587a76;
+  --card-line: #af9469;
+  --card-line-hover: #c9b699;
+  --media-from: #234f4b;
+  --media-to: #023530;
+  --media-glow: rgb(255 255 255 / 0.06);
+  --header-bg: #023530;
+  --watermark-ink: #ffffff;
+  --watermark-opacity: 0.05;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="vier"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: light;
+  --canvas: #f0e8dc;
+  --surface: #f0e8dc;
+  --surface-muted: #e4dfd3;
+  --line: #c5c8bd;
+  --line-strong: #58756e;
+  --ink: #023530;
+  --ink-muted: #234e48;
+  --ink-subtle: #365c56;
+  --brand: #65563d;
+  --brand-strong: #65563d;
+  --brand-soft: #e4dfd3;
+  --brand-fill: #023530;
+  --brand-fill-hover: #1f4a45;
+  --on-brand-fill: #ffffff;
+  --accent: #65563d;
+  --accent-soft: #dfd6c9;
+  --accent-line: #816e4e;
+  --danger: #861a12;
+  --danger-soft: #e0c9be;
+  --warning: #65563d;
+  --warning-soft: #dfd6c9;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #65563d;
+  --shadow-color: 120 116 110;
+  --frame: #cfcfc4;
+  --frame-strong: #9faba2;
+  --card-line: #816e4e;
+  --card-line-hover: #65563d;
+  --media-from: #d1d1c6;
+  --media-to: #f0e8dc;
+  --media-glow: rgb(2 53 48 / 0.06);
+  --header-bg: #f0e8dc;
+}
+/* Grün, Gold und Weiß (Spendenkarte): heller Hintergrund (umgekehrt) */
+:root[data-palette="vier-hell"] {
+  color-scheme: light;
+  --canvas: #f0e8dc;
+  --surface: #f0e8dc;
+  --surface-muted: #e4dfd3;
+  --line: #c5c8bd;
+  --line-strong: #58756e;
+  --ink: #023530;
+  --ink-muted: #234e48;
+  --ink-subtle: #365c56;
+  --brand: #65563d;
+  --brand-strong: #65563d;
+  --brand-soft: #e4dfd3;
+  --brand-fill: #023530;
+  --brand-fill-hover: #1f4a45;
+  --on-brand-fill: #ffffff;
+  --accent: #65563d;
+  --accent-soft: #dfd6c9;
+  --accent-line: #816e4e;
+  --danger: #861a12;
+  --danger-soft: #e0c9be;
+  --warning: #65563d;
+  --warning-soft: #dfd6c9;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #65563d;
+  --shadow-color: 120 116 110;
+  --frame: #cfcfc4;
+  --frame-strong: #9faba2;
+  --card-line: #816e4e;
+  --card-line-hover: #65563d;
+  --media-from: #d1d1c6;
+  --media-to: #f0e8dc;
+  --media-glow: rgb(2 53 48 / 0.06);
+  --header-bg: #f0e8dc;
+  --watermark-ink: #023530;
+  --watermark-opacity: 0.05;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="vier-hell"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: dark;
+  --canvas: #023530;
+  --surface: #023530;
+  --surface-muted: #0f3f3a;
+  --line: #305955;
+  --line-strong: #869e9c;
+  --ink: #ffffff;
+  --ink-muted: #ccd7d6;
+  --ink-subtle: #aebebd;
+  --brand: #c9b699;
+  --brand-strong: #c9b699;
+  --brand-soft: #0f3f3a;
+  --brand-fill: #af9469;
+  --brand-fill-hover: #9a8962;
+  --on-brand-fill: #023530;
+  --accent: #c9b699;
+  --accent-soft: #1a443d;
+  --accent-line: #af9469;
+  --danger: #ffe0da;
+  --danger-soft: #284f4a;
+  --warning: #c9b699;
+  --warning-soft: #1a443d;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #c9b699;
+  --shadow-color: 1 26 24;
+  --frame: #25514d;
+  --frame-strong: #587a76;
+  --card-line: #af9469;
+  --card-line-hover: #c9b699;
+  --media-from: #234f4b;
+  --media-to: #023530;
+  --media-glow: rgb(255 255 255 / 0.06);
+  --header-bg: #023530;
+}
+/* Türkis (Farbtafel): dunkler Hintergrund */
+:root[data-palette="fuenf"] {
+  color-scheme: dark;
+  --canvas: #125b62;
+  --surface: #125b62;
+  --surface-muted: #1e636a;
+  --line: #3d797e;
+  --line-strong: #97b7ba;
+  --ink: #ffffff;
+  --ink-muted: #f1f5f6;
+  --ink-subtle: #cbdbdc;
+  --brand: #aedde9;
+  --brand-strong: #aedde9;
+  --brand-soft: #1e636a;
+  --brand-fill: #0395ba;
+  --brand-fill-hover: #058eaf;
+  --on-brand-fill: #03262c;
+  --accent: #aedde9;
+  --accent-soft: #256b72;
+  --accent-line: #63bdd4;
+  --danger: #ffe0da;
+  --danger-soft: #366f74;
+  --warning: #aedde9;
+  --warning-soft: #256b72;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #aedde9;
+  --shadow-color: 9 46 49;
+  --frame: #337278;
+  --frame-strong: #639397;
+  --card-line: #63bdd4;
+  --card-line-hover: #aedde9;
+  --media-from: #01647b;
+  --media-to: #125b62;
+  --media-glow: rgb(255 255 255 / 0.06);
+  --header-bg: #125b62;
+  --watermark-ink: #ffffff;
+  --watermark-opacity: 0.05;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="fuenf"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: light;
+  --canvas: #ebf7f9;
+  --surface: #ebf7f9;
+  --surface-muted: #e0eff1;
+  --line: #c4dbde;
+  --line-strong: #4f878c;
+  --ink: #125b62;
+  --ink-muted: #125b62;
+  --ink-subtle: #286b71;
+  --brand: #01647b;
+  --brand-strong: #01647b;
+  --brand-soft: #e0eff1;
+  --brand-fill: #01647b;
+  --brand-fill-hover: #1d768a;
+  --on-brand-fill: #ffffff;
+  --accent: #01647b;
+  --accent-soft: #cfe5ea;
+  --accent-line: #1e8895;
+  --danger: #861a12;
+  --danger-soft: #dcd6d6;
+  --warning: #01647b;
+  --warning-soft: #cfe5ea;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #01647b;
+  --shadow-color: 118 124 124;
+  --frame: #cde1e4;
+  --frame-strong: #a1c2c6;
+  --card-line: #1e8895;
+  --card-line-hover: #01647b;
+  --media-from: #cbe9f0;
+  --media-to: #ebf7f9;
+  --media-glow: rgb(18 91 98 / 0.06);
+  --header-bg: #ebf7f9;
+}
+/* Türkis (Farbtafel): heller Hintergrund (umgekehrt) */
+:root[data-palette="fuenf-hell"] {
+  color-scheme: light;
+  --canvas: #ebf7f9;
+  --surface: #ebf7f9;
+  --surface-muted: #e0eff1;
+  --line: #c4dbde;
+  --line-strong: #4f878c;
+  --ink: #125b62;
+  --ink-muted: #125b62;
+  --ink-subtle: #286b71;
+  --brand: #01647b;
+  --brand-strong: #01647b;
+  --brand-soft: #e0eff1;
+  --brand-fill: #01647b;
+  --brand-fill-hover: #1d768a;
+  --on-brand-fill: #ffffff;
+  --accent: #01647b;
+  --accent-soft: #cfe5ea;
+  --accent-line: #1e8895;
+  --danger: #861a12;
+  --danger-soft: #dcd6d6;
+  --warning: #01647b;
+  --warning-soft: #cfe5ea;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #01647b;
+  --shadow-color: 118 124 124;
+  --frame: #cde1e4;
+  --frame-strong: #a1c2c6;
+  --card-line: #1e8895;
+  --card-line-hover: #01647b;
+  --media-from: #cbe9f0;
+  --media-to: #ebf7f9;
+  --media-glow: rgb(18 91 98 / 0.06);
+  --header-bg: #ebf7f9;
+  --watermark-ink: #125b62;
+  --watermark-opacity: 0.05;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="fuenf-hell"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: dark;
+  --canvas: #125b62;
+  --surface: #125b62;
+  --surface-muted: #1e636a;
+  --line: #3d797e;
+  --line-strong: #97b7ba;
+  --ink: #ffffff;
+  --ink-muted: #f1f5f6;
+  --ink-subtle: #cbdbdc;
+  --brand: #aedde9;
+  --brand-strong: #aedde9;
+  --brand-soft: #1e636a;
+  --brand-fill: #0395ba;
+  --brand-fill-hover: #058eaf;
+  --on-brand-fill: #03262c;
+  --accent: #aedde9;
+  --accent-soft: #256b72;
+  --accent-line: #63bdd4;
+  --danger: #ffe0da;
+  --danger-soft: #366f74;
+  --warning: #aedde9;
+  --warning-soft: #256b72;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #aedde9;
+  --shadow-color: 9 46 49;
+  --frame: #337278;
+  --frame-strong: #639397;
+  --card-line: #63bdd4;
+  --card-line-hover: #aedde9;
+  --media-from: #01647b;
+  --media-to: #125b62;
+  --media-glow: rgb(255 255 255 / 0.06);
+  --header-bg: #125b62;
+}
+/* Design 6 (Test): nur Schwarz, Weiß und Grau. Weißlicher Hintergrund,
+   schwarze Kopf- und Fußzeile, graue Kalligrafie; Schriften wie Sand. */
+:root[data-palette="sechs"] {
+  color-scheme: light;
+  --canvas: #f5f5f5;
+  --surface: #ffffff;
+  --surface-muted: #ebebeb;
+  --line: #d6d6d6;
+  --line-strong: #737373;
+  --ink: #111111;
+  --ink-muted: #333333;
+  --ink-subtle: #575757;
+  --brand: #111111;
+  --brand-strong: #000000;
+  --brand-soft: #e8e8e8;
+  --brand-fill: #111111;
+  --brand-fill-hover: #333333;
+  --on-brand-fill: #ffffff;
+  --accent: #3d3d3d;
+  --accent-soft: #e4e4e4;
+  --accent-line: #8c8c8c;
+  --danger: #9b1c1c;
+  --danger-soft: #f1dede;
+  --warning: #3d3d3d;
+  --warning-soft: #e4e4e4;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #111111;
+  --shadow-color: 0 0 0;
+  --card-line: #8a8a8a;
+  --card-line-hover: #111111;
+  --media-from: #ffffff;
+  --media-to: #f5f5f5;
+  --media-glow: rgb(0 0 0 / 0.03);
+  --header-bg: #f5f5f5;
+  --header-bg: #0a0a0a;
+  --watermark-ink: #7a7a7a;
+  --watermark-opacity: 0.09;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="sechs"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: dark;
+  --canvas: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-muted: #1c1c1c;
+  --line: #2f2f2f;
+  --line-strong: #8f8f8f;
+  --ink: #ffffff;
+  --ink-muted: #e5e5e5;
+  --ink-subtle: #ababab;
+  --brand: #ffffff;
+  --brand-strong: #ffffff;
+  --brand-soft: #1c1c1c;
+  --brand-fill: #f5f5f5;
+  --brand-fill-hover: #d9d9d9;
+  --on-brand-fill: #0e0e0e;
+  --accent: #d4d4d4;
+  --accent-soft: #262626;
+  --accent-line: #9a9a9a;
+  --danger: #ffd4d4;
+  --danger-soft: #2a1c1c;
+  --warning: #d4d4d4;
+  --warning-soft: #262626;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #ffffff;
+  --shadow-color: 0 0 0;
+  --card-line: #6b6b6b;
+  --card-line-hover: #f5f5f5;
+  --media-from: #1f1f1f;
+  --media-to: #0a0a0a;
+  --media-glow: rgb(255 255 255 / 0.05);
+  --header-bg: #0a0a0a;
+}
+/* Design 6 umgekehrt: schwarzer Hintergrund, helle Kopf- und Fußzeile. */
+:root[data-palette="sechs-dunkel"] {
+  color-scheme: dark;
+  --canvas: #0e0e0e;
+  --surface: #0e0e0e;
+  --surface-muted: #1c1c1c;
+  --line: #2f2f2f;
+  --line-strong: #8f8f8f;
+  --ink: #ffffff;
+  --ink-muted: #e5e5e5;
+  --ink-subtle: #ababab;
+  --brand: #ffffff;
+  --brand-strong: #ffffff;
+  --brand-soft: #1c1c1c;
+  --brand-fill: #f5f5f5;
+  --brand-fill-hover: #d9d9d9;
+  --on-brand-fill: #0e0e0e;
+  --accent: #d4d4d4;
+  --accent-soft: #262626;
+  --accent-line: #9a9a9a;
+  --danger: #ffd4d4;
+  --danger-soft: #2a1c1c;
+  --warning: #d4d4d4;
+  --warning-soft: #262626;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #ffffff;
+  --shadow-color: 0 0 0;
+  --card-line: #6b6b6b;
+  --card-line-hover: #f5f5f5;
+  --media-from: #1f1f1f;
+  --media-to: #0e0e0e;
+  --media-glow: rgb(255 255 255 / 0.05);
+  --header-bg: #0e0e0e;
+  --header-bg: #f5f5f5;
+  --watermark-ink: #8a8a8a;
+  --watermark-opacity: 0.08;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="sechs-dunkel"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: light;
+  --canvas: #f5f5f5;
+  --surface: #f5f5f5;
+  --surface-muted: #ebebeb;
+  --line: #d6d6d6;
+  --line-strong: #737373;
+  --ink: #111111;
+  --ink-muted: #333333;
+  --ink-subtle: #575757;
+  --brand: #111111;
+  --brand-strong: #000000;
+  --brand-soft: #e8e8e8;
+  --brand-fill: #111111;
+  --brand-fill-hover: #333333;
+  --on-brand-fill: #ffffff;
+  --accent: #3d3d3d;
+  --accent-soft: #e4e4e4;
+  --accent-line: #8c8c8c;
+  --danger: #9b1c1c;
+  --danger-soft: #f1dede;
+  --warning: #3d3d3d;
+  --warning-soft: #e4e4e4;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #111111;
+  --shadow-color: 0 0 0;
+  --card-line: #8a8a8a;
+  --card-line-hover: #111111;
+  --media-from: #ffffff;
+  --media-to: #f5f5f5;
+  --media-glow: rgb(0 0 0 / 0.03);
+  --header-bg: #f5f5f5;
+}
+/* Design 7 (Test): wie Design 6 (Schwarz, Weiß, Grau), dazu zwei Akzente –
+   Smaragd (--brand: Haken, Fortschritt, Knöpfe) und Gold (--mark: stark
+   betonte Buchstaben). */
+:root[data-palette="sieben"] {
+  color-scheme: light;
+  --canvas: #f5f5f5;
+  --surface: #ffffff;
+  --surface-muted: #ebebeb;
+  --line: #d6d6d6;
+  --line-strong: #737373;
+  --ink: #111111;
+  --ink-muted: #333333;
+  --ink-subtle: #575757;
+  --brand: #0b6b4c;
+  --brand-strong: #08523a;
+  --brand-soft: #e3f1eb;
+  --brand-fill: #0b6b4c;
+  --brand-fill-hover: #0d5c43;
+  --on-brand-fill: #ffffff;
+  --accent: #3d3d3d;
+  --accent-soft: #e4e4e4;
+  --accent-line: #8c8c8c;
+  --danger: #9b1c1c;
+  --danger-soft: #f1dede;
+  --warning: #3d3d3d;
+  --warning-soft: #e4e4e4;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #8a5a00;
+  --shadow-color: 0 0 0;
+  --card-line: #8a8a8a;
+  --card-line-hover: #0b6b4c;
+  --media-from: #ffffff;
+  --media-to: #f5f5f5;
+  --media-glow: rgb(0 0 0 / 0.03);
+  --header-bg: #0a0a0a;
+  --watermark-ink: #7a7a7a;
+  --watermark-opacity: 0.09;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="sieben"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: dark;
+  --canvas: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-muted: #1c1c1c;
+  --line: #2f2f2f;
+  --line-strong: #8f8f8f;
+  --ink: #ffffff;
+  --ink-muted: #e5e5e5;
+  --ink-subtle: #ababab;
+  --brand: #6fd6ae;
+  --brand-strong: #8fe3c2;
+  --brand-soft: #14231d;
+  --brand-fill: #6fd6ae;
+  --brand-fill-hover: #58c89c;
+  --on-brand-fill: #0e0e0e;
+  --accent: #d4d4d4;
+  --accent-soft: #262626;
+  --accent-line: #9a9a9a;
+  --danger: #ffd4d4;
+  --danger-soft: #2a1c1c;
+  --warning: #d4d4d4;
+  --warning-soft: #262626;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #efc062;
+  --shadow-color: 0 0 0;
+  --card-line: #6b6b6b;
+  --card-line-hover: #6fd6ae;
+  --media-from: #1f1f1f;
+  --media-to: #0a0a0a;
+  --media-glow: rgb(255 255 255 / 0.05);
+  --header-bg: #0a0a0a;
+}
+/* Design 7 umgekehrt: schwarzer Hintergrund, helle Kopf- und Fußzeile. */
+:root[data-palette="sieben-dunkel"] {
+  color-scheme: dark;
+  --canvas: #0e0e0e;
+  --surface: #0e0e0e;
+  --surface-muted: #1c1c1c;
+  --line: #2f2f2f;
+  --line-strong: #8f8f8f;
+  --ink: #ffffff;
+  --ink-muted: #e5e5e5;
+  --ink-subtle: #ababab;
+  --brand: #6fd6ae;
+  --brand-strong: #8fe3c2;
+  --brand-soft: #15261f;
+  --brand-fill: #6fd6ae;
+  --brand-fill-hover: #58c89c;
+  --on-brand-fill: #0e0e0e;
+  --accent: #d4d4d4;
+  --accent-soft: #262626;
+  --accent-line: #9a9a9a;
+  --danger: #ffd4d4;
+  --danger-soft: #2a1c1c;
+  --warning: #d4d4d4;
+  --warning-soft: #262626;
+  --vowel-a: #ffd6e5;
+  --vowel-i: #ddf7c2;
+  --vowel-u: #dde9ff;
+  --mark: #efc062;
+  --shadow-color: 0 0 0;
+  --card-line: #6b6b6b;
+  --card-line-hover: #6fd6ae;
+  --media-from: #1f1f1f;
+  --media-to: #0e0e0e;
+  --media-glow: rgb(255 255 255 / 0.05);
+  --header-bg: #f5f5f5;
+  --watermark-ink: #8a8a8a;
+  --watermark-opacity: 0.08;
+  --pattern-opacity: 0.1;
+}
+:root[data-palette="sieben-dunkel"] :is(.site-header, .site-footer) {
+  color: var(--ink);
+  color-scheme: light;
+  --canvas: #f5f5f5;
+  --surface: #f5f5f5;
+  --surface-muted: #ebebeb;
+  --line: #d6d6d6;
+  --line-strong: #737373;
+  --ink: #111111;
+  --ink-muted: #333333;
+  --ink-subtle: #575757;
+  --brand: #0b6b4c;
+  --brand-strong: #08523a;
+  --brand-soft: #e3f1eb;
+  --brand-fill: #0b6b4c;
+  --brand-fill-hover: #0d5c43;
+  --on-brand-fill: #ffffff;
+  --accent: #3d3d3d;
+  --accent-soft: #e4e4e4;
+  --accent-line: #8c8c8c;
+  --danger: #9b1c1c;
+  --danger-soft: #f1dede;
+  --warning: #3d3d3d;
+  --warning-soft: #e4e4e4;
+  --vowel-a: #860f39;
+  --vowel-i: #284d0b;
+  --vowel-u: #153a75;
+  --mark: #8a5a00;
+  --shadow-color: 0 0 0;
+  --card-line: #8a8a8a;
+  --card-line-hover: #0b6b4c;
+  --media-from: #ffffff;
+  --media-to: #f5f5f5;
+  --media-glow: rgb(0 0 0 / 0.03);
+  --header-bg: #f5f5f5;
+}
+/* Karten nicht gefüllt, sondern wie bei "Nacht": Verlauf von leicht getönt
+   (oben) in den Hintergrund (unten), dazu ein Rand (--card-line).
+   Spezifischer als die gemeinsamen Regeln weiter unten, damit auch die
+   Verläufe von .path-card/.level-card ersetzt werden. */
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"],
+    [data-palette^="vier"],
+    [data-palette^="fuenf"],
+    [data-palette^="sechs"],
+    [data-palette^="sieben"]
+  )
+  :is(.card, .card-link, .paper, .path-card, .level-card) {
+  background:
+    radial-gradient(120% 70% at 85% 0%, var(--media-glow), transparent 60%),
+    linear-gradient(170deg, var(--media-from), var(--media-to) 85%);
+  border: 2px solid var(--card-line);
+  box-shadow: none;
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"],
+    [data-palette^="vier"],
+    [data-palette^="fuenf"],
+    [data-palette^="sechs"],
+    [data-palette^="sieben"]
+  )
+  :is(.card-link, .path-card, .level-card):hover {
+  border-color: var(--card-line-hover);
+}
+/* Kopf- und Fußzeile gefüllt; Deko-Schrift in den Karten (große arabische
+   Titel und Level-Ziffern) kräftiger. */
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"],
+    [data-palette^="vier"],
+    [data-palette^="fuenf"],
+    [data-palette^="sechs"],
+    [data-palette^="sieben"]
+  )
+  .site-footer {
+  background: var(--canvas);
+  border-color: transparent;
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"],
+    [data-palette^="vier"],
+    [data-palette^="fuenf"],
+    [data-palette^="sechs"],
+    [data-palette^="sieben"]
+  )
+  :is(.path-card, .level-card)
+  [aria-hidden="true"].opacity-15 {
+  opacity: 0.32;
+}
+:root[data-palette]:not([data-palette="nacht"]) .site-header {
+  background: color-mix(in srgb, var(--header-bg) 92%, transparent);
+}
+/* Dieselbe Kalligrafie wie bei "Nacht". Das Muster ist weiß gezeichnet –
+   als Maske benutzt, nimmt es jede Farbe an (--watermark-ink). */
+:root[data-palette]:not([data-palette="nacht"]) body {
+  position: relative;
+}
+:root[data-palette]:not([data-palette="nacht"]) .watermark {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--watermark-ink);
+  mask: url("/patterns/rushda.svg") 50% 0 / max(140vw, 1500px) auto repeat;
+  opacity: var(--watermark-opacity);
+  pointer-events: none;
+}
+/* Dieselbe Gestaltung wie bei "Nacht", nur aus den zwei Farben: Verläufe auf
+   den Karten, keine Schatten, feine Ränder in Schriftfarbe. Farben über
+   `color-mix` mit --ink, damit ein Satz Regeln für beide Varianten gilt. */
+:root[data-palette]:not([data-palette="nacht"]) {
+  --frame: color-mix(in srgb, var(--ink) 12%, transparent);
+  --frame-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+:root[data-palette]:not([data-palette="nacht"]) :is(.card, .card-link, .paper) {
+  box-shadow: none;
+}
+:root[data-palette]:not([data-palette="nacht"]) .card-media {
+  background:
+    radial-gradient(120% 90% at 80% 0%, var(--media-glow), transparent 60%),
+    linear-gradient(160deg, var(--media-from), var(--media-to));
+  color: var(--ink);
+}
+:root[data-palette]:not([data-palette="nacht"]) :is(.path-card, .level-card) {
+  background:
+    radial-gradient(120% 70% at 85% 0%, var(--media-glow), transparent 60%),
+    linear-gradient(170deg, var(--media-from), var(--media-to) 85%);
+  border-color: var(--frame);
+  box-shadow: none;
+}
+:root[data-palette]:not([data-palette="nacht"])
+  :is(.path-card, .level-card):hover {
+  border-color: var(--frame-strong);
+}
+:root[data-palette]:not([data-palette="nacht"]) .site-header {
+  border-color: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+:root[data-palette]:not([data-palette="nacht"]) .hero {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-palette]:not([data-palette="nacht"]) .eyebrow {
+  color: color-mix(in srgb, var(--ink) 75%, var(--canvas));
+  letter-spacing: 0.16em;
+}
+:root[data-palette]:not([data-palette="nacht"]) .btn-secondary {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+:root[data-palette]:not([data-palette="nacht"]) .btn-secondary:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+:root[data-palette]:not([data-palette="nacht"])
+  .site-header
+  [aria-current="page"] {
+  border-radius: 0;
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--brand);
+}
+
+/* ── Design 4: Kopf- und Fußzeile etwas dunkler (zum Ausprobieren) ─────────────
+   Ein Regler je Variante: --bar-darken = wie viel Schwarz in die Leiste gemischt
+   wird. ZURÜCK zur vorherigen Optik: beide Werte auf 0% setzen (oder den ganzen
+   Block löschen). Grenze in "vier": mehr als 10% → goldene Labels unter 4,5 : 1.
+   Die Fußzeile nimmt --canvas, die Kopfzeile --header-bg – beide setzen wir hier
+   in der Leiste neu (die Farben dahinter stehen im Design-4-Block oben). */
+:root[data-palette="vier"] {
+  --bar-darken: 0%; /* beige Leisten auf grünem Hintergrund (ausprobiert: 10%) */
+}
+:root[data-palette="vier-hell"] {
+  --bar-darken: 0%; /* grüne Leisten auf beigem Hintergrund (ausprobiert: 30%) */
+}
+:root[data-palette="vier"] :is(.site-header, .site-footer) {
+  --canvas: color-mix(in srgb, #f0e8dc calc(100% - var(--bar-darken)), #000);
+  --header-bg: var(--canvas);
+}
+:root[data-palette="vier-hell"] :is(.site-header, .site-footer) {
+  --canvas: color-mix(in srgb, #023530 calc(100% - var(--bar-darken)), #000);
+  --header-bg: var(--canvas);
+}
+
+/* ── Design 4 (dunkel): weiße Labels in den Karten („3 Kurse“, „Level 1“) ─────
+   ZURÜCK zur vorherigen Optik (Gold): diesen Block löschen. (Weiße Kartenränder
+   waren auch ausprobiert – zurückgenommen, Ränder bleiben golden.) */
+:root[data-palette="vier"] :is(.path-card, .level-card, .choose-label) {
+  --brand: #ffffff;
+  --brand-strong: #ffffff;
+  --accent: #ffffff;
+}
+
+/* ── Design 4: Karten einfarbig, Ränder fein (1 px) im Ton der Kalligrafie ──────
+   Statt 2 px Gold: die Farbe der Kalligrafie (--watermark-ink: dunkel weiß,
+   hell grün), aber kräftiger als deren 5 % – sonst wäre der Rand unsichtbar.
+   Darüberfahren = kräftiger. ZURÜCK zu Verlauf und 2 px Gold: diesen Block löschen.
+   Gleiche Spezifität wie die gemeinsamen Regeln oben, steht danach → gewinnt. */
+:root[data-palette="vier"] {
+  --card-line-alpha: 30%;
+  --card-line-hover-alpha: 55%;
+}
+:root[data-palette="vier-hell"] {
+  --card-line-alpha: 35%;
+  --card-line-hover-alpha: 60%;
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="vier"],
+    [data-palette="vier-hell"]
+  )
+  :is(.card, .card-link, .paper, .path-card, .level-card) {
+  /* Einfarbig statt Verlauf: der helle Ton, mit dem der Verlauf oben begann
+     (Text darauf ≥ 4,5 : 1 geprüft). */
+  background: var(--media-from);
+  border: 1px solid
+    color-mix(in srgb, var(--watermark-ink) var(--card-line-alpha), transparent);
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="vier"],
+    [data-palette="vier-hell"]
+  )
+  :is(.card-link, .path-card, .level-card):hover {
+  border-color: color-mix(
+    in srgb,
+    var(--watermark-ink) var(--card-line-hover-alpha),
+    transparent
+  );
+}
+
+/* ── Designs A–D: Details genau wie in der Vorlagen-Datei ───────────────────────
+   Karten gleichmäßig in der Kartenfarbe zu 74 % (kein Verlauf), 1-px-Rand in
+   der Akzentfarbe zu 75 %, Kartentext zu 88 %; „Wähle deinen Weg“/„Wähle dein Level“ in der
+   Akzentfarbe; großes arabisches Deko-Wort in der Akzentfarbe zu 45 %;
+   Lichtschein oben aus der zweiten Hintergrundfarbe (--hero-glow). Selbe
+   Spezifität wie die gemeinsamen Regeln oben, steht danach → gewinnt. */
+:root[data-palette="dunkelgruen"] {
+  --card-fill: #123f35;
+  --hero-glow: #0c4337;
+}
+:root[data-palette="petrol-mint"] {
+  --card-fill: #124f4f;
+  --hero-glow: #0a5458;
+}
+:root[data-palette="perlgrau"] {
+  /* Seit 28.11.2026 grüner: Karten und Lichtschein mit 10 bzw. 16 % des
+     Grüns #234f4b getönt (statt Weiß bzw. Grau). */
+  --card-fill: #e4ebe8;
+  --hero-glow: #ccd5d1;
+}
+:root[data-palette="anthrazit"] {
+  --card-fill: #242d28;
+  --hero-glow: #222a27;
+}
+:root[data-palette^="ah"] {
+  --card-fill: #f9eac0;
+  --hero-glow: #eef2e4;
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"]
+  )
+  :is(.card, .card-link, .paper, .path-card, .level-card) {
+  background: color-mix(in srgb, var(--card-fill) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-line) 75%, transparent);
+  box-shadow: none;
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"]
+  )
+  :is(.card-link, .path-card, .level-card):hover {
+  border-color: var(--card-line-hover);
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"]
+  )
+  .choose-label {
+  color: var(--brand);
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"]
+  )
+  :is(.path-card, .level-card)
+  [aria-hidden="true"].opacity-15 {
+  color: var(--brand);
+  opacity: 0.45;
+}
+/* Beschreibung in den Karten: Schrift zu 88 % (wie in der Vorlage). */
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"],
+    [data-palette^="vier"],
+    [data-palette^="fuenf"],
+    [data-palette^="sechs"],
+    [data-palette^="sieben"]
+  )
+  :is(.path-card, .level-card) {
+  --ink-muted: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+:root[data-palette]:not([data-palette="nacht"]):is(
+    [data-palette="dunkelgruen"],
+    [data-palette="petrol-mint"],
+    [data-palette="perlgrau"],
+    [data-palette="anthrazit"],
+    [data-palette^="ah"]
+  )
+  .path-hero {
+  /* `closest-side`: Der Schein läuft zu allen Rändern der Fläche ganz aus –
+     „at 50% 15%“ wie in der Vorlage begann er oben hell und hörte an der
+     Oberkante hart auf (sichtbarer Strich bei B und C). */
+  background: radial-gradient(
+    ellipse closest-side at 50% 40%,
+    var(--hero-glow),
+    transparent
+  );
+}
+
+/* AH: Karten wie der Buchumschlag der Vorlage – deckend (kein
+   durchscheinendes Gelb, das auf Creme trüb wirkte), sanfter Verlauf hell →
+   Buchgelb, blauer Rand und weicher Schatten wie beim Buch im Bild. Die
+   großen Karten (Bereiche, Level) bekommen zusätzlich eine feine goldene
+   Innenlinie wie ein Bilderrahmen. Kontraste: Gold/Grau ≥ 4,5 : 1 auf #f8ebc4. Selber Vorspann wie die
+   A–D-Regeln (gleiche Spezifität, steht danach → gewinnt). */
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette^="ah"])
+  :is(.card, .card-link, .paper, .path-card, .level-card) {
+  background: linear-gradient(180deg, #fbf1d6, #f8ebc4);
+  border: 1px solid color-mix(in srgb, #2c4f8f 55%, transparent);
+  box-shadow: 0 10px 24px -14px rgb(120 90 30 / 0.45);
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette^="ah"])
+  :is(.path-card, .level-card) {
+  box-shadow:
+    inset 0 0 0 5px #fbf1d6,
+    inset 0 0 0 6px rgb(181 133 47 / 0.5),
+    0 14px 30px -16px rgb(120 90 30 / 0.5);
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette^="ah"])
+  :is(.card-link, .path-card, .level-card):hover {
+  border-color: #2c4f8f;
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette^="ah"])
+  :is(.path-card, .level-card):hover {
+  box-shadow:
+    inset 0 0 0 5px #fbf1d6,
+    inset 0 0 0 6px rgb(181 133 47 / 0.7),
+    0 18px 34px -16px rgb(120 90 30 / 0.55);
+}
+
+/* AH2–AH5: Varianten der großen Karten (Bereiche, Level) zum Vergleichen –
+   Farben und alles andere wie AH (= AH1). Vorschau aller fünf:
+   docs/vorschau/karten-varianten-ah.html. Übrige Karten bleiben wie AH1. */
+/* AH2 · Ornament-Bordüre: gestreifter blauer Rahmen wie die Buch-Bordüre */
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah2"])
+  :is(.path-card, .level-card),
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah2"])
+  :is(.path-card, .level-card):hover {
+  border: 7px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, #fbf1d6, #f8ebc4) padding-box,
+    repeating-linear-gradient(45deg, #2c4f8f 0 3px, #fbf1d6 3px 6px) border-box;
+  box-shadow:
+    0 0 0 1px #2c4f8f,
+    0 14px 28px -18px rgb(30 50 90 / 0.55);
+}
+/* AH3 · Pergament: hell, feine Linie, mittig, Linie mit Raute unter dem Titel */
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah3"])
+  :is(.path-card, .level-card) {
+  background: #fdfaf2;
+  border: 1px solid #e2d9c4;
+  box-shadow:
+    0 1px 0 rgb(120 90 30 / 0.06),
+    0 10px 26px -18px rgb(120 90 30 / 0.35);
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah3"])
+  :is(.path-card, .level-card):hover {
+  border-color: #b5852f;
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah3"])
+  .path-card {
+  align-items: center;
+  text-align: center;
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah3"])
+  .path-card
+  .card-title::after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 10px;
+  margin: 0.6rem auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='10' viewBox='0 0 160 10'%3E%3Cpath d='M0 5h68M92 5h68' stroke='%23b5852f' stroke-width='1'/%3E%3Cpath d='M80 1l4 4-4 4-4-4z' fill='%23b5852f'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+/* AH4 · Goldrahmen: kein Füllton, doppelte goldene Linie, eckigere Ecken */
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah4"])
+  :is(.path-card, .level-card) {
+  background: rgb(255 255 255 / 0.35);
+  border: 3px double #b5852f;
+  border-radius: 6px;
+  box-shadow: none;
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah4"])
+  :is(.path-card, .level-card):hover {
+  background: rgb(255 255 255 / 0.6);
+  border-color: #8a611d;
+}
+/* AH5 · Blauer Buchrücken: blaues Kopfband (Bereiche: mit dem Label in Weiß,
+   Level: ohne Text), Buchgelb darunter */
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah5"])
+  :is(.path-card, .level-card) {
+  border: 1px solid #2c4f8f;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px -18px rgb(30 50 90 / 0.5);
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah5"])
+  .level-card {
+  border-top-width: 12px;
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah5"])
+  :is(.path-card, .level-card):hover {
+  border-color: #1f3b70;
+  box-shadow: 0 18px 34px -18px rgb(30 50 90 / 0.55);
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah5"])
+  .path-card
+  .card-label {
+  margin: -1.5rem -1.5rem 0.25rem;
+  padding: 0.7rem 1.5rem;
+  background: #2c4f8f;
+  color: #ffffff;
+}
+:root[data-palette]:not([data-palette="nacht"]):is([data-palette="ah5"])
+  .path-card:hover
+  .card-label {
+  background: #1f3b70;
+}
+
+/* ── Makhārij-Zeichnung (Buchstabenseiten, makharij-diagram.tsx) ─────────────
+   Luftstrom fließt, der Punkt pulsiert – bei „weniger Bewegung“ steht alles.
+   Beschriftung per Häkchen (ohne JavaScript); auf dem Handy aus, dort wäre
+   sie zu klein. */
+.makharij-air {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+  animation: makharij-flow 1.1s linear infinite;
+}
+.makharij-ring {
+  fill: none;
+  stroke: var(--accent-line);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: makharij-pulse 1.6s ease-out infinite;
+}
+.makharij-dot {
+  fill: var(--accent-line);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.makharij-glow {
+  fill: var(--accent-line);
+  opacity: 0.28;
+}
+.makharij-friction {
+  fill: none;
+  stroke: var(--accent-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.makharij-label {
+  font:
+    500 13px var(--font-geist-sans),
+    system-ui,
+    sans-serif;
+  fill: var(--ink-muted);
+}
+.makharij-label-strong {
+  fill: var(--ink);
+}
+.makharij-label-line {
+  fill: none;
+  stroke: var(--ink-subtle);
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+.makharij-labels {
+  transition: opacity 0.3s;
+}
+.makharij:has(.makharij-labels-toggle:not(:checked)) .makharij-labels {
+  opacity: 0;
+}
+.makharij-swatch-air {
+  width: 22px;
+  border-top: 2.5px dashed var(--brand);
+}
+.makharij-swatch-point {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+@media (max-width: 639px) {
+  .makharij-labels,
+  .makharij-toggle {
+    display: none;
+  }
+}
+@keyframes makharij-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes makharij-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .makharij-air,
+  .makharij-ring {
+    animation: none;
+  }
+  .makharij-ring {
+    opacity: 0.5;
+  }
+}
+
+/* Die Tokens als Tailwind-Klassen: `bg-canvas`, `text-ink-muted`, `border-line` … */
+@theme inline {
+  --color-canvas: var(--canvas);
+  /* PDF-Seiten sind weiß gedruckt – das "Papier" bleibt auch im Dunkelmodus weiß. */
+  --color-paper: #ffffff;
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-fill-hover: var(--brand-fill-hover);
+  --color-on-brand-fill: var(--on-brand-fill);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-vowel-a: var(--vowel-a);
+  --color-vowel-i: var(--vowel-i);
+  --color-vowel-u: var(--vowel-u);
+  --color-mark: var(--mark);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Überschriften: Literata (Serifenschrift) */
+  --font-display: var(--display-family);
+
+  --shadow-soft:
+    0 1px 2px rgb(var(--shadow-color) / 0.05),
+    0 4px 16px rgb(var(--shadow-color) / 0.06);
+  --shadow-lift:
+    0 2px 4px rgb(var(--shadow-color) / 0.06),
+    0 12px 32px rgb(var(--shadow-color) / 0.1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    /* Ruhiges Scrollen zu Sprungmarken (#uebungen …) – außer der Nutzer
+       wünscht weniger Bewegung. */
+    scroll-behavior: smooth;
+    /* Sprungmarken nicht unter der festen Kopfzeile verstecken. */
+    scroll-padding-top: 5.5rem;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+
+  /* Sichtbarer Fokus für Tastatur-Nutzer – überall gleich. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Arabische Schrift für JEDES Element mit lang="ar" – auch aus Markdown oder
+     von Hand gesetzt. Ersatzschriften, falls die Webschrift noch lädt. */
+  :lang(ar) {
+    font-family:
+      var(--font-arabic), "Noto Naskh Arabic", "Geeza Pro", "Arial", serif;
+  }
+
+  /* Qur'an-Text in Mushaf-Schreibweise: „Amiri Quran“ kennt alle Zeichen des
+     Madina-Mushafs (kleines Alif, Pausenzeichen, Versende …). */
+  :lang(ar).quran,
+  .quran :lang(ar) {
+    font-family:
+      var(--font-quran), var(--font-arabic), "Noto Naskh Arabic", serif;
+  }
+}
+
+/* Wiederkehrende Bausteine. In @layer components, damit Tailwind-Klassen
+   (z. B. `p-6` an einer Karte) Vorrang haben. */
+@layer components {
+  /* Arabischer Text: deutlich größer und mit viel Zeilenhöhe, damit die
+     Harakat lesbar sind (CLAUDE.md: 1,4–1,8-fach). */
+  .arabic {
+    font-size: 1.4em;
+    line-height: 1.9;
+  }
+  .arabic .arabic {
+    font-size: 1em;
+  }
+
+  /* Karte: helle Fläche mit feinem Rand. */
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+  /* Klickbare Karte: hebt sich beim Überfahren leicht an. */
+  .card-link {
+    @apply block rounded-2xl border border-line bg-surface shadow-soft transition duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift focus-visible:-translate-y-0.5;
+  }
+
+  /* Ein Blatt Papier (Lektionstext): fast eckig, Schatten, großzügige Ränder –
+     dahinter lugt ein zweites Blatt leicht gedreht hervor. */
+  .paper {
+    @apply relative isolate rounded-[6px] border border-line bg-surface px-6 py-8 shadow-lift sm:px-14 sm:py-12;
+  }
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    transform: translateY(6px) rotate(-0.6deg);
+    box-shadow: var(--shadow-soft);
+  }
+  /* Nur ein Blatt (Lektionstext): Umrandung wie `paper`, ohne das zweite,
+     schräge Blatt dahinter. */
+  .paper-single::before {
+    content: none;
+  }
+
+  /* Fokus-Modus (Quiz, FocusFrame): In der Lektion bleibt nur das laufende
+     Quiz stehen – alles im <article>, was es weder enthält noch darin liegt,
+     wird ausgeblendet. Ausnahme `focus-keep` (Pfad, Kartentitel). */
+  html[data-quiz-focus]
+    article
+    :not(
+      :has([data-focus-active]),
+      [data-focus-active],
+      [data-focus-active] *,
+      .focus-keep,
+      .focus-keep *
+    ) {
+    /* !important: sonst gewinnen Utilities wie `flex` (spätere Ebene). */
+    display: none !important;
+  }
+
+  /* Eingabefelder, Auswahllisten, Textbereiche. */
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-base text-ink shadow-none transition outline-none placeholder:text-ink-subtle hover:border-line-strong focus:border-brand focus:ring-4 focus:ring-brand/15 aria-invalid:border-danger;
+  }
+
+  /* Kleine Überschrift über einer Überschrift ("Augenbraue"). */
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.12em] text-accent uppercase;
+  }
+
+  /* Seitenüberschrift in der Serifenschrift. */
+  .page-title {
+    @apply font-display text-3xl leading-tight font-medium tracking-tight text-ink sm:text-4xl;
+  }
+  .section-title {
+    @apply font-display text-xl font-medium tracking-tight text-ink sm:text-2xl;
+  }
+
+  /* Textlink im Fließtext. */
+  .link {
+    @apply font-medium text-brand underline decoration-brand/30 underline-offset-4 transition hover:decoration-brand;
+  }
+
+  /* Platzhalter beim Laden (Skelett). */
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-surface-muted;
+  }
+}

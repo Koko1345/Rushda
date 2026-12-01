@@ -1,0 +1,14 @@
+# Automatisch erzeugte Dateien nicht formatieren
+pnpm-lock.yaml
+drizzle/
+AGENTS.md
+playwright-report/
+.next-e2e/
+test-results/
+docs/stand-plattform.md
+
+.tts-cache/
+
+# Logo-Entwürfe und Prüfbilder (maschinell erzeugt)
+docs/logo-entwuerfe/
+docs/logo/pruefung/

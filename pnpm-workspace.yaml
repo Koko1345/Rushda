@@ -1,0 +1,6 @@
+allowBuilds:
+  # esbuild (von drizzle-kit genutzt) bringt sein Programm bereits als
+  # plattformspezifisches Paket mit; das Install-Skript ist nur ein Fallback.
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

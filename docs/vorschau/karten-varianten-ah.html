@@ -1,0 +1,245 @@
+<title>Rushda Kartenvarianten</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+  /* Layout: ein Abschnitt je Variante, darin die drei Bereichskarten der
+     Startseite nebeneinander (auf dem Handy untereinander).
+     Bewusst nur eine Fassung (Design AH ist hell) – alle Farben explizit. */
+  :root {
+    color-scheme: light;
+    --canvas: #f8f4ea;
+    --glow: #eef2e4;
+    --ink: #1c2a24;
+    --ink-muted: #575b57;
+    --gold: #8a611d;
+    --gold-light: #b5852f;
+    --cover: #f8ebc4;
+    --cover-light: #fbf1d6;
+    --blue: #2c4f8f;
+    --blue-dark: #1f3b70;
+    --red: #a3262a;
+    --paper: #fdfaf2;
+    --line: #e2d9c4;
+    --font-text: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-ar: "Noto Naskh Arabic", "Amiri", serif;
+  }
+  body {
+    background:
+      radial-gradient(60% 40% at 15% 0%, var(--glow), transparent 70%),
+      var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-block: 48px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 56px;
+  }
+  header { display: grid; gap: 10px; text-align: center; justify-items: center; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+    text-wrap: balance;
+  }
+  .lead { margin: 0; max-width: 60ch; color: var(--ink-muted); }
+  .divider { display: flex; align-items: center; gap: 12px; color: var(--gold-light); }
+  .divider::before, .divider::after {
+    content: ""; width: 72px; height: 1px; background: currentColor;
+  }
+  .divider span { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+
+  section { display: grid; gap: 18px; }
+  .variant-head { display: grid; gap: 4px; }
+  .variant-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .variant-head h2 b { color: var(--gold); font-weight: 700; }
+  .variant-head p { margin: 0; color: var(--ink-muted); max-width: 70ch; }
+
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } }
+
+  /* Gemeinsamer Aufbau einer Karte (wie path-card auf der Startseite). */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 250px;
+    padding: 22px 22px 18px;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 14px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    min-width: 0;
+  }
+  .card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .label { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .title { margin: 2px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+  .deco {
+    margin-top: auto;
+    padding-top: 14px;
+    font-family: var(--font-ar);
+    font-size: 44px;
+    line-height: 1.6;
+    color: var(--gold-light);
+    opacity: .55;
+    text-align: center;
+  }
+
+  /* 1 · Buchumschlag (aktuell) */
+  .v1 .card {
+    background: linear-gradient(180deg, var(--cover-light), var(--cover));
+    border: 1px solid color-mix(in srgb, var(--blue) 55%, transparent);
+    box-shadow:
+      inset 0 0 0 5px var(--cover-light),
+      inset 0 0 0 6px rgb(181 133 47 / .5),
+      0 14px 30px -16px rgb(120 90 30 / .5);
+  }
+  .v1 .card:hover { border-color: var(--blue); }
+
+  /* 2 · Ornament-Bordüre: gestreifter blauer Rahmen wie die Bordüre des Buchs */
+  .v2 .card {
+    border: 7px solid transparent;
+    border-radius: 10px;
+    background:
+      linear-gradient(180deg, var(--cover-light), var(--cover)) padding-box,
+      repeating-linear-gradient(45deg, var(--blue) 0 3px, var(--cover-light) 3px 6px) border-box;
+    box-shadow: 0 0 0 1px var(--blue), 0 14px 28px -18px rgb(30 50 90 / .55);
+  }
+  .v2 .card:hover { transform: translateY(-2px); }
+
+  /* 3 · Pergament: hell, feine Linie, Raute als Trenner wie im Bild */
+  .v3 .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 0 rgb(120 90 30 / .06), 0 10px 26px -18px rgb(120 90 30 / .35);
+    text-align: center;
+    align-items: center;
+  }
+  .v3 .card .desc { max-width: 28ch; }
+  .v3 .card .rule { width: 100%; max-width: 160px; margin: 6px 0 2px; }
+  .v3 .card:hover { border-color: var(--gold-light); }
+
+  /* 4 · Goldrahmen: kein Füllton, doppelte goldene Linie */
+  .v4 .card {
+    background: rgb(255 255 255 / .35);
+    border: 3px double var(--gold-light);
+    border-radius: 6px;
+  }
+  .v4 .card:hover { background: rgb(255 255 255 / .6); border-color: var(--gold); }
+
+  /* 5 · Blauer Buchrücken: blaues Kopfband, Buchgelb darunter */
+  .v5 .card {
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--cover-light), var(--cover));
+    border: 1px solid var(--blue);
+    border-radius: 12px;
+    box-shadow: 0 14px 30px -18px rgb(30 50 90 / .5);
+  }
+  .v5 .band {
+    background: var(--blue);
+    color: #ffffff;
+    padding: 10px 22px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .v5 .body { display: flex; flex-direction: column; gap: 6px; padding: 16px 22px 18px; flex: 1; }
+  .v5 .card:hover { border-color: var(--blue-dark); }
+  .v5 .card:hover .band { background: var(--blue-dark); }
+
+  .soon { cursor: default; }
+  footer { text-align: center; color: var(--ink-muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .v2 .card:hover { transform: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Rushda · Design AH</div>
+    <h1>Fünf Varianten für die Karten</h1>
+    <div class="divider" aria-hidden="true"><span></span></div>
+    <p class="lead">Farben aus der Vorlage: Creme als Hintergrund, Buchgelb und das Blau der Bordüre vom Umschlag, Gold für Überschriften und Labels. Gezeigt sind die drei Bereichskarten der Startseite.</p>
+  </header>
+
+  <section class="v1" aria-labelledby="v1">
+    <div class="variant-head">
+      <h2 id="v1"><b>1</b> · Buchumschlag (aktuell)</h2>
+      <p>Verlauf von hellem Creme-Gelb zum Buchgelb, feiner blauer Rand, goldene Innenlinie wie ein Rahmen und ein weicher Schatten.</p>
+    </div>
+    <div class="row">
+      <a class="card" href="#v1"><span class="label">Lesen · Verstehen</span><h3 class="title">Arabisch</h3><p class="desc">Lesen lernen und verstehen – Schritt für Schritt.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العربية</div></a>
+      <a class="card" href="#v1"><span class="label">2 Kurse</span><h3 class="title">Wissen – ʿIlm</h3><p class="desc">Fiqh, Aqida und mehr – die Grundlagen des islamischen Wissens.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العلم</div></a>
+      <div class="card soon"><span class="label">Bald verfügbar</span><h3 class="title">Exklusive Inhalte</h3><p class="desc">Besondere Inhalte – bald hier.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">حصري</div></div>
+    </div>
+  </section>
+
+  <section class="v2" aria-labelledby="v2">
+    <div class="variant-head">
+      <h2 id="v2"><b>2</b> · Ornament-Bordüre</h2>
+      <p>Ein breiter, gestreifter Rand in Blau und Creme erinnert an die Ornament-Bordüre des Buchs. Am auffälligsten der fünf.</p>
+    </div>
+    <div class="row">
+      <a class="card" href="#v2"><span class="label">Lesen · Verstehen</span><h3 class="title">Arabisch</h3><p class="desc">Lesen lernen und verstehen – Schritt für Schritt.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العربية</div></a>
+      <a class="card" href="#v2"><span class="label">2 Kurse</span><h3 class="title">Wissen – ʿIlm</h3><p class="desc">Fiqh, Aqida und mehr – die Grundlagen des islamischen Wissens.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العلم</div></a>
+      <div class="card soon"><span class="label">Bald verfügbar</span><h3 class="title">Exklusive Inhalte</h3><p class="desc">Besondere Inhalte – bald hier.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">حصري</div></div>
+    </div>
+  </section>
+
+  <section class="v3" aria-labelledby="v3">
+    <div class="variant-head">
+      <h2 id="v3"><b>3</b> · Pergament</h2>
+      <p>Hell und ruhig, mittig gesetzt, mit der Linie und Raute aus der Vorlage als Trenner. Das Buchgelb fällt hier weg.</p>
+    </div>
+    <div class="row">
+      <a class="card" href="#v3"><span class="label">Lesen · Verstehen</span><h3 class="title">Arabisch</h3><div class="divider rule" aria-hidden="true"><span></span></div><p class="desc">Lesen lernen und verstehen – Schritt für Schritt.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العربية</div></a>
+      <a class="card" href="#v3"><span class="label">2 Kurse</span><h3 class="title">Wissen – ʿIlm</h3><div class="divider rule" aria-hidden="true"><span></span></div><p class="desc">Fiqh, Aqida und mehr – die Grundlagen des islamischen Wissens.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العلم</div></a>
+      <div class="card soon"><span class="label">Bald verfügbar</span><h3 class="title">Exklusive Inhalte</h3><div class="divider rule" aria-hidden="true"><span></span></div><p class="desc">Besondere Inhalte – bald hier.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">حصري</div></div>
+    </div>
+  </section>
+
+  <section class="v4" aria-labelledby="v4">
+    <div class="variant-head">
+      <h2 id="v4"><b>4</b> · Goldrahmen</h2>
+      <p>Kein Füllton, nur eine doppelte goldene Linie und eckigere Ecken. Leicht und elegant, der Creme-Hintergrund scheint durch.</p>
+    </div>
+    <div class="row">
+      <a class="card" href="#v4"><span class="label">Lesen · Verstehen</span><h3 class="title">Arabisch</h3><p class="desc">Lesen lernen und verstehen – Schritt für Schritt.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العربية</div></a>
+      <a class="card" href="#v4"><span class="label">2 Kurse</span><h3 class="title">Wissen – ʿIlm</h3><p class="desc">Fiqh, Aqida und mehr – die Grundlagen des islamischen Wissens.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العلم</div></a>
+      <div class="card soon"><span class="label">Bald verfügbar</span><h3 class="title">Exklusive Inhalte</h3><p class="desc">Besondere Inhalte – bald hier.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">حصري</div></div>
+    </div>
+  </section>
+
+  <section class="v5" aria-labelledby="v5">
+    <div class="variant-head">
+      <h2 id="v5"><b>5</b> · Blauer Buchrücken</h2>
+      <p>Oben ein blaues Band mit dem Label in Weiß, darunter Buchgelb. Wirkt wie ein Buch im Regal und trennt Label und Inhalt deutlich.</p>
+    </div>
+    <div class="row">
+      <a class="card" href="#v5"><div class="band">Lesen · Verstehen</div><div class="body"><h3 class="title">Arabisch</h3><p class="desc">Lesen lernen und verstehen – Schritt für Schritt.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العربية</div></div></a>
+      <a class="card" href="#v5"><div class="band">2 Kurse</div><div class="body"><h3 class="title">Wissen – ʿIlm</h3><p class="desc">Fiqh, Aqida und mehr – die Grundlagen des islamischen Wissens.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">العلم</div></div></a>
+      <div class="card soon"><div class="band">Bald verfügbar</div><div class="body"><h3 class="title">Exklusive Inhalte</h3><p class="desc">Besondere Inhalte – bald hier.</p><div class="deco" lang="ar" dir="rtl" aria-hidden="true">حصري</div></div></div>
+    </div>
+  </section>
+
+  <footer>Fahre mit der Maus über eine Karte, um den Zustand beim Darüberfahren zu sehen.</footer>
+</div>
