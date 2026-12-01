@@ -3,6 +3,12 @@
 Diese Datei beschreibt das Projekt für Claude Code. Lies sie zu Beginn jeder Sitzung
 und halte dich an alle Regeln. Der detaillierte Fahrplan steht in `docs/ROADMAP.md`.
 
+> **Neuer Rechner / frisch geklont?** Zum Einrichten im Projektordner der Reihe nach:
+> `corepack enable pnpm`, `pnpm install`, `pnpm dev:setup` (legt `.env` mit Zufallswerten an,
+> startet Docker, Datenbank, Speicher, Startdaten, Testkonten – siehe `scripts/dev-setup.ts`),
+> dann `pnpm dev` → http://localhost:3000. Voraussetzung: Node ≥ 24 und **laufendes** Docker
+> Desktop. Eine `.env` von jemand anderem ist nicht nötig.
+
 ## Was wir bauen
 
 Eine Lernplattform als Website mit mehreren **Bereichen**, z. B.:
@@ -669,6 +675,8 @@ Alle Befehle im Projektordner ausführen.
 
 Erstes Einrichten:
 
+- Kurzweg: `pnpm dev:setup` (nach `pnpm install`) erledigt alle folgenden Schritte außer
+  `admin:create` automatisch (`scripts/dev-setup.ts`, mehrfach ausführbar).
 - `corepack enable pnpm` – pnpm in der Version aus `package.json` aktivieren (Node ≥ 24)
 - `pnpm install` – Abhängigkeiten installieren
 - `.env.example` nach `.env` kopieren und Werte setzen
